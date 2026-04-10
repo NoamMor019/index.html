@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CALIPRO">
+<meta name="theme-color" content="#09090d">
+<title>CALIPRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090d;--sf:#111118;--card:#16161f;--card2:#1d1d2a;--border:#252538;--border2:#32324a;
+  --acc:#e8ff47;--a2:#47b8ff;--a3:#ff6b47;--green:#3fffa0;--purple:#c47fff;--pink:#ff47b8;
+  --text:#f0f0f0;--muted:#6a6a82;--muted2:#3a3a55;--r:14px;--rs:9px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 80% 0%,rgba(71,184,255,.04),transparent 55%),radial-gradient(ellipse 50% 60% at 5% 100%,rgba(232,255,71,.025),transparent 55%);pointer-events:none;z-index:0;}
+header{position:sticky;top:0;z-index:200;background:rgba(9,9,13,.94);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center;padding:0 14px;gap:10px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:5px;color:var(--acc);white-space:nowrap;flex-shrink:0;}
+.logo span{color:var(--text);}
+nav{display:flex;gap:1px;overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch;}
+nav::-webkit-scrollbar{display:none;}
+nav button{background:none;border:none;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 9px;border-radius:var(--rs);transition:all .18s;white-space:nowrap;}
+nav button:hover{background:var(--card);color:var(--text);}
+nav button.active{background:var(--card2);color:var(--acc);font-weight:600;}
+.hchips{display:flex;gap:5px;flex-shrink:0;}
+.hchip{display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:100px;font-family:'DM Mono',monospace;font-size:11px;font-weight:600;white-space:nowrap;}
+.hxp{background:rgba(196,127,255,.12);border:1px solid rgba(196,127,255,.25);color:var(--purple);}
+.hst{background:rgba(255,107,71,.1);border:1px solid rgba(255,107,71,.22);color:var(--a3);}
+main{position:relative;z-index:1;}
+.page{display:none;padding:22px 14px 100px;max-width:980px;margin:0 auto;animation:fadeUp .25s ease;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margin-bottom:3px;}
+.sub{color:var(--muted);margin-bottom:18px;font-size:13px;}
+.lbl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:var(--border);}
+.big-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:2px;margin-bottom:10px;}
+.big-h .y{color:var(--acc);}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(232,255,71,.07);border:1px solid rgba(232,255,71,.18);color:var(--acc);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:12px;}
+.hero-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:12px;}
+.psm{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+@media(max-width:580px){.g2{grid-template-columns:1fr;}.g4{grid-template-columns:1fr 1fr;}}
+.btn{background:var(--acc);color:#000;border:none;cursor:pointer;padding:9px 16px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;transition:all .18s;white-space:nowrap;}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btng{background:var(--sf);color:var(--muted);border:1px solid var(--border);}
+.btng:hover{color:var(--text);}
+.btnb{background:rgba(71,184,255,.14);color:var(--a2);border:1px solid rgba(71,184,255,.28);}
+.inp{background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 11px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .18s;width:100%;}
+.inp:focus{outline:none;border-color:rgba(232,255,71,.45);}
+.inp::placeholder{color:var(--muted2);}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;}
+.pill{background:var(--card);border:1px solid var(--border);padding:6px 12px;border-radius:100px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.tip{background:rgba(232,255,71,.04);border:1px solid rgba(232,255,71,.12);border-radius:var(--rs);padding:11px 13px;display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;}
+.tip-i{font-size:1.1rem;flex-shrink:0;line-height:1.4;}
+.tip-t{font-size:13px;}
+.tip-t strong{color:var(--acc);}
+.tip-green{background:rgba(63,255,160,.04);border-color:rgba(63,255,160,.15);}
+/* WEEK */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:20px;}
+@media(max-width:580px){.week-grid{grid-template-columns:repeat(4,1fr);}}
+.dc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:10px 8px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;user-select:none;}
+.dc:hover{border-color:rgba(232,255,71,.3);transform:translateY(-2px);}
+.dc.sel{border-color:var(--acc);}
+.dc.sel::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,255,71,.06),transparent 60%);pointer-events:none;}
+.dc.tod{box-shadow:0 0 0 1px var(--a2);}
+.dc-name{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.dc-type{font-family:'Bebas Neue',sans-serif;font-size:.88rem;line-height:1.2;margin-bottom:4px;}
+.dc-badge{display:inline-block;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 5px;border-radius:100px;}
+.bh{background:rgba(232,255,71,.12);color:var(--acc);}.bc{background:rgba(71,184,255,.15);color:var(--a2);}.bb{background:rgba(255,107,71,.12);color:var(--a3);}.br{background:rgba(106,106,130,.1);color:var(--muted);}.bs{background:rgba(63,255,160,.12);color:var(--green);}
+.tod-dot{position:absolute;top:7px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--a2);}
+/* EX ROWS */
+.ex-row{display:flex;align-items:center;gap:9px;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:6px;transition:background .15s;}
+.ex-row:last-child{border-bottom:none;}
+.ex-row:hover{background:rgba(255,255,255,.025);}
+.ex-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);min-width:16px;flex-shrink:0;}
+.ex-viz{width:30px;height:30px;border-radius:7px;background:var(--card2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ex-info{flex:1;min-width:0;}
+.ex-name{font-weight:600;font-size:13px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.ex-note{font-size:11px;color:var(--muted);margin-top:1px;}
+.ex-sets{font-family:'DM Mono',monospace;font-size:11px;color:var(--acc);font-weight:500;background:rgba(232,255,71,.08);padding:3px 8px;border-radius:6px;flex-shrink:0;}
+.stag{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 5px;border-radius:4px;}
+.ts{background:rgba(71,184,255,.15);color:var(--a2);}.tst{background:rgba(232,255,71,.1);color:var(--acc);}.th{background:rgba(63,255,160,.1);color:var(--green);}
+/* WORKOUT OVERLAY */
+.wm{position:fixed;inset:0;background:var(--bg);z-index:500;display:none;flex-direction:column;}
+.wm.open{display:flex;}
+.wm-hdr{background:var(--sf);border-bottom:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.wm-prog{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.wm-fill{height:100%;background:var(--acc);border-radius:2px;transition:width .35s;}
+.wm-body{flex:1;overflow-y:auto;padding:18px 14px;max-width:600px;margin:0 auto;width:100%;}
+.wm-svg{display:flex;justify-content:center;margin-bottom:14px;}
+.wm-svg svg{width:90px;height:116px;}
+.wm-ex-n{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margin-bottom:2px;}
+.wm-ex-s{font-family:'DM Mono',monospace;font-size:1rem;color:var(--acc);margin-bottom:5px;}
+.wm-ex-note{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.wm-rest{background:var(--card2);border-radius:12px;padding:16px;text-align:center;margin-bottom:14px;}
+.wm-rest-t{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;letter-spacing:4px;line-height:1;color:var(--a2);}
+.wm-rest-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.wm-rest-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:8px;}
+.wm-rest-fill{height:100%;background:var(--a2);border-radius:2px;transition:width .5s linear;}
+.wm-dots{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;}
+.sdot{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;user-select:none;font-size:.8rem;color:var(--muted);}
+.sdot:hover{border-color:var(--acc);transform:scale(1.08);}
+.sdot.done{background:var(--acc);border-color:var(--acc);color:#000;font-weight:900;}
+.wm-ftr{background:var(--sf);border-top:1px solid var(--border);padding:12px 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+/* MUSCLE MAP */
+.mm-wrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;}
+.mm-svg-side svg{width:110px;}
+.mm-lbl-title{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:5px;}
+.mm-legend{flex:1;min-width:160px;}
+.m-chip{display:inline-flex;align-items:center;gap:5px;background:var(--sf);border:1px solid var(--border);padding:4px 9px;border-radius:100px;margin:2px;font-size:11px;cursor:pointer;transition:all .18s;}
+.m-chip:hover,.m-chip.hl{background:rgba(232,255,71,.08);border-color:rgba(232,255,71,.3);color:var(--acc);}
+/* XP */
+.xp-panel{background:linear-gradient(135deg,rgba(196,127,255,.07),rgba(232,255,71,.03));border:1px solid rgba(196,127,255,.2);border-radius:var(--r);padding:18px;margin-bottom:12px;}
+.xp-bar{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--a2));border-radius:4px;transition:width .8s;}
+/* TRACKER */
+.tracker{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;}
+.tracker-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.tracker-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;}
+.tracker-val{font-family:'DM Mono',monospace;font-size:1rem;font-weight:600;}
+.tbar{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:12px;}
+.tbar-fill{height:100%;border-radius:4px;transition:width .4s;}
+.food-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.fc{background:var(--sf);border:1px solid var(--border);border-radius:var(--rs);padding:6px 10px;cursor:pointer;transition:all .18s;user-select:none;}
+.fc:hover{border-color:var(--border2);}
+.fc:active{transform:scale(.96);}
+.fc-name{font-weight:600;font-size:12px;}
+.fc-p{font-family:'DM Mono',monospace;font-size:10px;color:var(--green);margin-top:1px;}
+.saved-meal{background:var(--card2);border:1px solid var(--border2);border-radius:var(--rs);padding:8px 11px;display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.sm-name{flex:1;font-size:13px;font-weight:600;}
+.sm-p{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);}
+.drop-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:10px;}
+@media(max-width:480px){.drop-grid{grid-template-columns:repeat(6,1fr);}}
+.drop{aspect-ratio:1;cursor:pointer;background:rgba(71,184,255,.07);border:1.5px solid rgba(71,184,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .18s;user-select:none;}
+.drop.filled{background:rgba(71,184,255,.28);border-color:var(--a2);transform:scale(1.06);}
+.drop:hover{transform:scale(1.1);}
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:500px){.sk-grid{grid-template-columns:1fr;}}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .18s;}
+.sk-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+.sk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:8px;}
+.sk-n{font-weight:700;font-size:13px;}
+.sk-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+.sk-pct{font-family:'DM Mono',monospace;font-size:12px;font-weight:600;}
+.sk-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:10px;overflow:hidden;}
+.sk-fill{height:100%;border-radius:2px;transition:width .9s cubic-bezier(.4,0,.2,1);}
+.sk-step{display:flex;align-items:center;gap:7px;padding:4px 0;cursor:pointer;border-radius:5px;padding-left:2px;}
+.sk-step:hover{background:rgba(255,255,255,.02);}
+.chk{width:15px;height:15px;border-radius:4px;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;font-size:9px;}
+.chk.done{background:var(--acc);border-color:var(--acc);color:#000;font-weight:900;}
+.sk-txt{font-size:12px;line-height:1.3;}
+.sk-txt.done{text-decoration:line-through;color:var(--muted2);}
+.d-chip{font-size:8px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:1px 5px;border-radius:3px;margin-left:3px;}
+.db{background:rgba(63,255,160,.1);color:var(--green);}.di{background:rgba(232,255,71,.08);color:var(--acc);}.da{background:rgba(255,107,71,.1);color:var(--a3);}.de{background:rgba(196,127,255,.1);color:var(--purple);}
+/* STRETCH */
+.stretch-block{background:var(--card);border:1px solid rgba(63,255,160,.2);border-radius:var(--r);padding:16px;margin-bottom:10px;}
+.stretch-day{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--green);margin-bottom:4px;}
+.stretch-time{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.stretch-ex{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.stretch-ex:last-child{border-bottom:none;}
+.stretch-icon{font-size:1.2rem;flex-shrink:0;}
+.stretch-name{font-weight:600;font-size:13px;}
+.stretch-detail{font-size:11px;color:var(--muted);margin-top:1px;}
+.stretch-dur{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);flex-shrink:0;}
+/* ACHIEVEMENTS */
+.ach-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:7px;display:flex;gap:11px;align-items:flex-start;}
+.ach-icon{font-size:1.8rem;flex-shrink:0;line-height:1;}
+.ach-body{flex:1;min-width:0;}
+.ach-name{font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.ach-desc{font-size:11px;color:var(--muted);margin-top:1px;}
+.ach-prog{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:7px;}
+.ach-fill{height:100%;border-radius:2px;transition:width .8s;}
+.tier-badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:4px;}
+.t-bronze{background:rgba(205,127,50,.15);color:#cd7f32;}.t-silver{background:rgba(192,192,192,.12);color:#c0c0c0;}.t-gold{background:rgba(255,215,0,.12);color:#ffd700;}
+/* CAL */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px;}
+.cday{aspect-ratio:1;border-radius:4px;background:var(--sf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--muted2);}
+.cday.wk{background:rgba(232,255,71,.18);border-color:rgba(232,255,71,.35);color:var(--acc);}
+.cday.tday{box-shadow:0 0 0 1.5px var(--a2);}
+/* LOG */
+.log-entry{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:5px;}
+.log-del{background:none;border:none;color:var(--muted2);cursor:pointer;font-size:15px;transition:color .18s;flex-shrink:0;}
+.log-del:hover{color:var(--a3);}
+/* PB */
+.pb-row{display:flex;align-items:center;gap:7px;padding:9px 0;border-bottom:1px solid var(--border);}
+.pb-row:last-child{border-bottom:none;}
+.pb-ex{flex:1;font-size:13px;font-weight:500;}
+.pb-val{font-family:'DM Mono',monospace;font-size:13px;color:var(--green);font-weight:600;cursor:pointer;border-bottom:1px dashed var(--muted2);}
+.pb-val:hover{color:var(--acc);}
+/* CHALLENGE */
+.ch-card{background:linear-gradient(135deg,rgba(255,71,184,.06),rgba(196,127,255,.04));border:1px solid rgba(255,71,184,.2);border-radius:var(--r);padding:16px;margin-bottom:10px;}
+.ch-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--pink);margin-bottom:4px;}
+.ch-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin:8px 0;}
+.ch-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:3px;transition:width .5s;}
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:600;display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:22px;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;position:relative;}
+.modal h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:10px;}
+.mc{position:absolute;top:12px;right:12px;background:var(--sf);border:1px solid var(--border);color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;}
+/* EX VISUAL */
+.ex-visual{background:var(--card2);border-radius:12px;padding:18px;margin-bottom:12px;text-align:center;}
+.ex-svg-wrap{display:flex;justify-content:center;margin-bottom:12px;}
+.ex-svg-wrap svg{width:100px;height:130px;}
+.m-tag{display:inline-block;background:rgba(232,255,71,.1);border:1px solid rgba(232,255,71,.2);color:var(--acc);font-size:11px;font-weight:600;padding:3px 8px;border-radius:100px;margin:2px;}
+.cue-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;border-bottom:1px solid var(--border);}
+.cue-item:last-child{border:none;}
+.cue-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--acc);min-width:18px;margin-top:3px;}
+/* TIMER */
+.timer-display{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;letter-spacing:4px;color:var(--acc);text-align:center;line-height:1;}
+.t-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin:10px 0;}
+.t-fill{height:100%;background:var(--a2);border-radius:2px;transition:width .5s linear;}
+.rp-btn{background:var(--sf);border:1px solid var(--border);color:var(--muted);font-size:11px;font-family:'DM Mono',monospace;padding:4px 9px;border-radius:6px;cursor:pointer;transition:all .18s;}
+.rp-btn:hover,.rp-btn.active{background:rgba(71,184,255,.1);border-color:var(--a2);color:var(--a2);}
+/* INSTALL */
+.install-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.install-step:last-child{border:none;}
+.is-n{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#000;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.divider{height:1px;background:var(--border);margin:18px 0;}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--card2);border:1px solid var(--acc);color:var(--acc);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;z-index:1000;opacity:0;transition:all .28s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CALI<span>PRO</span></div>
+  <nav>
+    <button class="active" onclick="goPage('home',this)">🏠 Home</button>
+    <button onclick="goPage('program',this)">📅 Week</button>
+    <button onclick="goPage('workout',this)">▶️ Train</button>
+    <button onclick="goPage('stretch',this)">🧘 Stretch</button>
+    <button onclick="goPage('nutrition',this)">🍽️ Food</button>
+    <button onclick="goPage('skills',this)">🤸 Skills</button>
+    <button onclick="goPage('pbs',this)">🏅 PRs</button>
+    <button onclick="goPage('log',this)">📓 Log</button>
+    <button onclick="goPage('install',this)">📱 Install</button>
+  </nav>
+  <div class="hchips">
+    <div class="hchip hxp">⚡<span id="hLv">1</span></div>
+    <div class="hchip hst">🔥<span id="hStr">0</span></div>
+  </div>
+</header>
+<main>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div style="margin-bottom:18px;">
+    <div class="hero-tag">Your calisthenics HQ</div>
+    <div class="big-h">READY<br><span class="y">TO TRAIN?</span></div>
+  </div>
+  <div class="xp-panel">
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1px;">Level</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:var(--purple);line-height:1;" id="lvBadge">1</div>
+      </div>
+      <div style="flex:1;min-width:140px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:3px;"><span id="xpLbl">0 XP</span><span id="xpNxt">100 to next</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="lbl">Today</div>
+    <div id="todayCard"></div>
+    <button class="btn" style="width:100%;margin-top:12px;" onclick="startWM()">▶️ START GUIDED WORKOUT</button>
+  </div>
+  <div class="g4" style="margin-bottom:12px;">
+    <div class="psm" style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--a3);" id="qs1">0</div><div style="font-size:10px;color:var(--muted);">Streak</div></div>
+    <div class="psm" style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--green);" id="qs2">0</div><div style="font-size:10px;color:var(--muted);">Sessions</div></div>
+    <div class="psm" style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--a2);" id="qs3">0</div><div style="font-size:10px;color:var(--muted);">Skills</div></div>
+    <div class="psm" style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--purple);" id="qs4">0</div><div style="font-size:10px;color:var(--muted);">Total XP</div></div>
+  </div>
+  <div class="lbl">Weekly Challenge</div>
+  <div id="homeChal"></div>
+  <div class="lbl">Achievements</div>
+  <div id="homeAchs"></div>
+  <div class="lbl">Muscle Map — hover a muscle</div>
+  <div class="panel">
+    <div class="mm-wrap">
+      <div class="mm-svg-side">
+        <div class="mm-lbl-title">Front</div>
+        <svg id="mmF" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="18" rx="13" ry="13" fill="#1d1d2a" stroke="#32324a" stroke-width="1.5"/>
+          <rect x="30" y="33" width="40" height="52" rx="8" fill="#1d1d2a" stroke="#32324a" stroke-width="1.5"/>
+          <ellipse id="ff-sh-l" cx="24" cy="38" rx="9" ry="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <ellipse id="ff-sh-r" cx="76" cy="38" rx="9" ry="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <ellipse id="ff-ch-l" cx="40" cy="51" rx="9" ry="9" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <ellipse id="ff-ch-r" cx="60" cy="51" rx="9" ry="9" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="ff-ab-l" x="36" y="64" width="11" height="7" rx="2" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="ff-ab-r" x="53" y="64" width="11" height="7" rx="2" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="ff-ab-l2" x="36" y="74" width="11" height="7" rx="2" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="ff-ab-r2" x="53" y="74" width="11" height="7" rx="2" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="ff-bi-l" x="14" y="40" width="11" height="30" rx="5" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-bi-r" x="75" y="40" width="11" height="30" rx="5" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-fo-l" x="11" y="72" width="10" height="22" rx="4" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-fo-r" x="79" y="72" width="10" height="22" rx="4" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-qu-l" x="32" y="89" width="15" height="48" rx="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-qu-r" x="53" y="89" width="15" height="48" rx="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-ca-l" x="33" y="140" width="13" height="32" rx="6" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="ff-ca-r" x="54" y="140" width="13" height="32" rx="6" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="mm-svg-side">
+        <div class="mm-lbl-title">Back</div>
+        <svg id="mmB" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="18" rx="13" ry="13" fill="#1d1d2a" stroke="#32324a" stroke-width="1.5"/>
+          <rect x="30" y="33" width="40" height="52" rx="8" fill="#1d1d2a" stroke="#32324a" stroke-width="1.5"/>
+          <ellipse id="fb-tr-l" cx="40" cy="38" rx="9" ry="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <ellipse id="fb-tr-r" cx="60" cy="38" rx="9" ry="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <ellipse id="fb-la-l" cx="31" cy="62" rx="7" ry="13" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <ellipse id="fb-la-r" cx="69" cy="62" rx="7" ry="13" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="fb-tc-l" x="14" y="40" width="11" height="30" rx="5" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="fb-tc-r" x="75" y="40" width="11" height="30" rx="5" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <ellipse id="fb-gl-l" cx="40" cy="90" rx="10" ry="8" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <ellipse id="fb-gl-r" cx="60" cy="90" rx="10" ry="8" fill="#1d1d2a" stroke="#32324a" stroke-width="1"/>
+          <rect id="fb-ha-l" x="32" y="97" width="15" height="42" rx="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="fb-ha-r" x="53" y="97" width="15" height="42" rx="7" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="fb-ca-l" x="33" y="141" width="13" height="32" rx="6" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+          <rect id="fb-ca-r" x="54" y="141" width="13" height="32" rx="6" fill="#1d1d2a" stroke="#32324a" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="mm-legend">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5;">Hover any muscle to see it on both views</div>
+        <div id="mmChips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAM -->
+<div id="program" class="page">
+  <div style="margin-bottom:18px;">
+    <div class="hero-tag">Randomized Weekly</div>
+    <div class="big-h">WEEKLY<br><span class="y">PROGRAM</span></div>
+    <p class="sub">Exercises refresh each week from curated pools. Tap any exercise to see how to do it.</p>
+    <div class="pill-row">
+      <div class="pill"><div class="dot" style="background:var(--a2)"></div>Sun/Tue/Wed Climb</div>
+      <div class="pill"><div class="dot" style="background:var(--a3)"></div>Sat Bike</div>
+      <div class="pill"><div class="dot" style="background:var(--acc)"></div>Mon/Fri Home</div>
+      <div class="pill"><div class="dot" style="background:var(--green)"></div>Tue/Thu/Sat Stretch</div>
+    </div>
+  </div>
+  <div class="week-grid" id="weekGrid"></div>
+  <div id="workoutDetail"></div>
+</div>
+
+<!-- WORKOUT -->
+<div id="workout" class="page">
+  <h2>WORKOUT MODE</h2>
+  <p class="sub">Guided sessions. Tap a set dot when done — rest timer starts automatically.</p>
+  <div class="panel">
+    <div class="lbl">Choose Day</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;" id="dayPicker"></div>
+    <button class="btn" style="width:100%;" onclick="startWM()">▶️ START GUIDED SESSION</button>
+  </div>
+  <div class="panel">
+    <div class="lbl">Rest Timer</div>
+    <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:5px;" id="timerLbl">READY</div>
+    <div class="timer-display" id="timerDisp">01:00</div>
+    <div class="t-bar"><div class="t-fill" id="tFill" style="width:100%"></div></div>
+    <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="rp-btn" onclick="setRest(30)">30s</button>
+      <button class="rp-btn active" onclick="setRest(60)">1min</button>
+      <button class="rp-btn" onclick="setRest(90)">90s</button>
+      <button class="rp-btn" onclick="setRest(120)">2min</button>
+      <button class="rp-btn" onclick="setRest(180)">3min</button>
+    </div>
+    <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn" id="tBtn" onclick="timerToggle()">START</button>
+      <button class="btn btnb" onclick="startRest()">REST NOW</button>
+      <button class="btn btng" onclick="timerReset()">RESET</button>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="panel"><div class="lbl">Stopwatch</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--green);text-align:center;letter-spacing:3px;" id="swDisp">00:00</div>
+      <div style="display:flex;gap:7px;justify-content:center;margin-top:10px;">
+        <button class="btn" style="background:var(--green);color:#000;" id="swBtn" onclick="swToggle()">START</button>
+        <button class="btn btng" onclick="swReset()">RESET</button>
+      </div>
+    </div>
+    <div class="panel"><div class="lbl">Set Counter</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--purple);text-align:center;letter-spacing:3px;" id="setDisp">0/4</div>
+      <div style="display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn" style="background:rgba(196,127,255,.15);color:var(--purple);border:1px solid rgba(196,127,255,.3);" onclick="incSet()">+SET</button>
+        <button class="btn btng" onclick="cycleTarget()">TARGET: <span id="tgtLbl">4</span></button>
+        <button class="btn btng" onclick="resetSets()">RESET</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRETCH -->
+<div id="stretch" class="page">
+  <div style="margin-bottom:18px;">
+    <div class="hero-tag">3x Per Week · 20 min</div>
+    <div class="big-h">STRETCH<br><span class="y">PROGRAM</span></div>
+    <p class="sub">Scheduled on Tuesday, Thursday, and Saturday (after bike). Consistent flexibility work unlocks deeper skills — better L-sit, dragon squat, front lever, and planche.</p>
+  </div>
+
+  <div class="tip tip-green"><div class="tip-i">🎯</div><div class="tip-t"><strong>Why this matters for you:</strong> Tight hip flexors limit your L-sit. Stiff shoulders cap your planche. Poor hamstring flexibility slows your front lever. 20 min 3x/week fixes all three.</div></div>
+
+  <div class="stretch-block">
+    <div class="stretch-day">Tuesday — Upper Body + Wrists</div>
+    <div class="stretch-time">After climbing · 20 minutes · Focus: shoulders, wrists, chest, thoracic</div>
+    <div class="stretch-ex"><div class="stretch-icon">🤚</div><div style="flex:1;"><div class="stretch-name">Wrist Circles + Flexor Stretch</div><div class="stretch-detail">Hands flat, fingers pointing back. Essential after climbing.</div></div><div class="stretch-dur">2×60s</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">💪</div><div style="flex:1;"><div class="stretch-name">Doorway Chest Stretch</div><div class="stretch-detail">Arm at 90° against wall, rotate away. Counters climbing.</div></div><div class="stretch-dur">2×45s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🔄</div><div style="flex:1;"><div class="stretch-name">Shoulder Dislocates (band or towel)</div><div class="stretch-detail">Slow circles overhead. Critical for planche shoulder health.</div></div><div class="stretch-dur">3×10 reps</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🧘</div><div style="flex:1;"><div class="stretch-name">Thoracic Spine Rotation</div><div class="stretch-detail">Seated, twist slowly each side. Improves overhang posture.</div></div><div class="stretch-dur">2×10 each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🤸</div><div style="flex:1;"><div class="stretch-name">Thread the Needle</div><div class="stretch-detail">On all fours, thread arm under body to stretch upper back.</div></div><div class="stretch-dur">2×45s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">⬆️</div><div style="flex:1;"><div class="stretch-name">Overhead Tricep + Lat Stretch</div><div class="stretch-detail">Arm overhead, pull elbow back. Stretches lats needed for FL.</div></div><div class="stretch-dur">2×45s each</div></div>
+  </div>
+
+  <div class="stretch-block">
+    <div class="stretch-day">Thursday — Hips + Hamstrings + Core</div>
+    <div class="stretch-time">Rest day · 20 minutes · Focus: hip flexors, hamstrings, glutes, core activation</div>
+    <div class="stretch-ex"><div class="stretch-icon">🦵</div><div style="flex:1;"><div class="stretch-name">Deep Hip Flexor Lunge Stretch</div><div class="stretch-detail">Back knee on floor, push hips forward. Unlocks L-sit depth.</div></div><div class="stretch-dur">2×60s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🕊️</div><div style="flex:1;"><div class="stretch-name">Pigeon Pose</div><div class="stretch-detail">Front shin parallel to mat. Best glute + hip opener.</div></div><div class="stretch-dur">2×90s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">📐</div><div style="flex:1;"><div class="stretch-name">Hip 90/90 Stretch</div><div class="stretch-detail">Both legs at 90°, lean forward on front shin. Dragon squat prep.</div></div><div class="stretch-dur">2×60s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🏃</div><div style="flex:1;"><div class="stretch-name">Standing Hamstring Stretch</div><div class="stretch-detail">Foot on surface, reach toward foot. Helps front lever tuck-to-full.</div></div><div class="stretch-dur">2×45s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🦶</div><div style="flex:1;"><div class="stretch-name">Seated Pancake Stretch</div><div class="stretch-detail">Wide-leg forward fold. Groin and hamstring flexibility.</div></div><div class="stretch-dur">2×60s</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">⚡</div><div style="flex:1;"><div class="stretch-name">Hollow Body Hold (active)</div><div class="stretch-detail">End with active flexibility — core stay strong in stretched position.</div></div><div class="stretch-dur">3×20s</div></div>
+  </div>
+
+  <div class="stretch-block">
+    <div class="stretch-day">Saturday — Full Body + Calisthenics Skills</div>
+    <div class="stretch-time">After bike ride · 20 minutes · Focus: full body, skill-specific positions</div>
+    <div class="stretch-ex"><div class="stretch-icon">🐈</div><div style="flex:1;"><div class="stretch-name">Cat-Cow Spinal Mobilization</div><div class="stretch-detail">10 slow cycles. Warm up the spine after bike.</div></div><div class="stretch-dur">10 reps</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🙌</div><div style="flex:1;"><div class="stretch-name">Pike Compression Hold</div><div class="stretch-detail">Seated with legs straight, reach for feet. L-sit active flexibility.</div></div><div class="stretch-dur">3×30s</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🤲</div><div style="flex:1;"><div class="stretch-name">Wrist Prep Circuit</div><div class="stretch-detail">Circles, prayer stretch, reverse prayer, finger extensions.</div></div><div class="stretch-dur">5 min</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🌉</div><div style="flex:1;"><div class="stretch-name">Glute Bridge Hold</div><div class="stretch-detail">Hips fully extended at top. Activates glutes for all skills.</div></div><div class="stretch-dur">3×30s</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🦂</div><div style="flex:1;"><div class="stretch-name">Scorpion Stretch</div><div class="stretch-detail">Lying face down, swing foot over to opposite hand. Hip + spine.</div></div><div class="stretch-dur">2×45s each</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🐸</div><div style="flex:1;"><div class="stretch-name">Deep Squat Hold</div><div class="stretch-detail">Full depth, heels flat. Foundation for dragon squat and mobility.</div></div><div class="stretch-dur">2×60s</div></div>
+    <div class="stretch-ex"><div class="stretch-icon">🧗</div><div style="flex:1;"><div class="stretch-name">Wall Shoulder Flexion Stretch</div><div class="stretch-detail">Arms on wall, walk hips back. Planche and HSPU shoulder prep.</div></div><div class="stretch-dur">2×45s</div></div>
+  </div>
+
+  <div class="tip"><div class="tip-i">📈</div><div class="tip-t"><strong>Progress timeline:</strong> 4 weeks = noticeable range improvement. 8 weeks = significant skill transfer. 16 weeks = flexibility stops being your limiter. Consistency beats intensity every time.</div></div>
+  <div class="tip"><div class="tip-i">🌡️</div><div class="tip-t"><strong>Always stretch warm.</strong> After training or a warm shower — never cold muscles. Hold each position 45–90 seconds. Discomfort is good, sharp pain means stop.</div></div>
+  <div class="tip"><div class="tip-i">🫁</div><div class="tip-t"><strong>Breathe into the stretch.</strong> Inhale to prepare, exhale and relax deeper into the position. Each exhale should let you sink 2–3mm further.</div></div>
+</div>
+
+<!-- NUTRITION -->
+<div id="nutrition" class="page">
+  <h2>NUTRITION</h2>
+  <p class="sub">Track protein + water daily. Resets at midnight automatically.</p>
+  <div class="panel" style="margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <label style="font-size:12px;color:var(--muted);">Weight (kg)</label>
+      <input type="number" id="weightInp" value="75" min="45" max="130" class="inp" style="width:70px;" oninput="updateMacros()">
+      <div style="font-size:12px;color:var(--muted);">Goal: <strong style="color:var(--acc)">Strength + Muscle</strong></div>
+    </div>
+  </div>
+  <div class="g4" id="macroGrid" style="margin-bottom:12px;"></div>
+  <div class="tracker">
+    <div class="tracker-top">
+      <div><div class="tracker-title" style="color:var(--green);">💪 PROTEIN</div>
+        <div style="font-size:11px;color:var(--muted);">Goal: <span id="protGoal">150</span>g</div></div>
+      <div class="tracker-val" style="color:var(--green);"><span id="protCur">0</span>g / <span id="protGoal2">150</span>g</div>
+    </div>
+    <div class="tbar"><div class="tbar-fill" id="protBar" style="width:0%;background:var(--green)"></div></div>
+    <div class="lbl" style="margin-bottom:8px;">Quick Add</div>
+    <div class="food-chips" id="foodChips"></div>
+    <div class="lbl" style="margin-top:12px;margin-bottom:8px;">Saved Meals</div>
+    <div id="savedMealsList"></div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+      <input class="inp" id="customProt" type="number" placeholder="Custom grams" style="flex:1;min-width:100px;">
+      <button class="btn btnb" onclick="addCustomProt()">Add g</button>
+      <button class="btn btng" onclick="resetProt()">Reset</button>
+    </div>
+    <div class="lbl" style="margin-top:10px;margin-bottom:8px;">Save a Meal</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <input class="inp" id="mealSaveName" placeholder="Meal name" style="flex:2;min-width:140px;">
+      <input class="inp" id="mealSaveProt" type="number" placeholder="Protein g" style="flex:0 0 85px;">
+      <button class="btn" onclick="saveMeal()">Save</button>
+    </div>
+  </div>
+  <div class="tracker">
+    <div class="tracker-top">
+      <div><div class="tracker-title" style="color:var(--a2);">💧 WATER</div>
+        <div style="font-size:11px;color:var(--muted);">Each drop = 250ml</div></div>
+      <div class="tracker-val" style="color:var(--a2);" id="waterLbl">0/16</div>
+    </div>
+    <div class="tbar"><div class="tbar-fill" id="waterBar" style="width:0%;background:var(--a2)"></div></div>
+    <div class="drop-grid" id="dropsGrid"></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px;">+500ml on climb and bike days. Add electrolytes when sweating heavily.</div>
+  </div>
+  <div class="lbl">Daily Meal Plan</div>
+  <div id="mealPlan"></div>
+  <div class="divider"></div>
+  <div class="lbl">Key Principles</div>
+  <div class="tip"><div class="tip-i">⚡</div><div class="tip-t"><strong>Pre-workout (1–2h):</strong> Complex carbs + protein. Oatmeal + banana, rice + chicken.</div></div>
+  <div class="tip"><div class="tip-i">🔧</div><div class="tip-t"><strong>Post-workout (within 45 min):</strong> 25–40g protein + 40–60g fast carbs. Whey + banana + oats.</div></div>
+  <div class="tip"><div class="tip-i">🧪</div><div class="tip-t"><strong>Supplements worth taking:</strong> Creatine 5g/day, Omega-3 for tendons, Vit D, Magnesium. Skip BCAAs.</div></div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="page">
+  <h2>SKILL TREE</h2>
+  <p class="sub">Each step earns XP. Tap a card for details and descriptions.</p>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;" id="skFilters"></div>
+  <div class="sk-grid" id="skGrid"></div>
+  <div class="lbl">Climbing Synergy</div>
+  <div class="tip"><div class="tip-i">🧗</div><div class="tip-t"><strong>Front Lever:</strong> Your one-leg FL trains lock-off strength directly. Advanced tuck = big gains on overhangs.</div></div>
+  <div class="tip"><div class="tip-i">🐉</div><div class="tip-t"><strong>Dragon Flag:</strong> Same posterior chain as front lever. Best feeder exercise for FL progress.</div></div>
+  <div class="tip"><div class="tip-i">🤸</div><div class="tip-t"><strong>Planche:</strong> Best antagonist training for climbers. Critical for shoulder health long-term.</div></div>
+  <div class="tip"><div class="tip-i">🧘</div><div class="tip-t"><strong>Stretching:</strong> Check the Stretch tab — 3x/week routine directly unlocks deeper skills faster.</div></div>
+</div>
+
+<!-- PRs -->
+<div id="pbs" class="page">
+  <h2>PERSONAL RECORDS</h2>
+  <p class="sub">Tap any value to update it. +5 XP per update.</p>
+  <div class="panel" style="margin-bottom:12px;"><div class="lbl">Max Reps</div><div id="pbReps"></div></div>
+  <div class="panel" style="margin-bottom:12px;"><div class="lbl">Hold Times (sec)</div><div id="pbHolds"></div></div>
+  <div class="panel" style="margin-bottom:12px;"><div class="lbl">Volume / Other</div><div id="pbSets"></div></div>
+  <div class="panel"><div class="lbl">Weekly Load</div><div id="volBars"></div></div>
+</div>
+
+<!-- LOG -->
+<div id="log" class="page">
+  <h2>TRAINING LOG</h2>
+  <p class="sub">Every workout = +30 XP and +1 streak day.</p>
+  <div class="panel" style="margin-bottom:12px;">
+    <div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px;">
+      <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1px;">Streak</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--a3);line-height:1;" id="strDisp">0</div>
+        <div style="font-size:11px;color:var(--muted);">days</div></div>
+      <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1px;">Sessions</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.3rem;color:var(--a2);line-height:1;" id="sessCnt">0</div></div>
+      <div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1px;">Total XP</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.3rem;color:var(--purple);line-height:1;" id="xpLogDisp">0</div></div>
+    </div>
+    <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Last 28 Days</div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+  <div class="panel">
+    <div class="lbl">Log a Session</div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+      <select class="inp" id="logType" style="flex:0 0 auto;min-width:140px;">
+        <option>Strength</option><option>Climbing</option><option>Cycling</option>
+        <option>Stretching</option><option>PR Achieved</option><option>Skill Work</option><option>Recovery</option><option>Note</option>
+      </select>
+      <input class="inp" type="text" id="logText" placeholder="e.g. First tuck planche 8s!" maxlength="200" style="flex:1;min-width:130px;">
+      <button class="btn" onclick="addLog(false)">LOG</button>
+    </div>
+    <div id="logEntries"></div>
+    <div id="emptyLog" style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px;">No entries yet — start logging!</div>
+  </div>
+  <div style="font-size:11px;color:var(--muted);background:var(--sf);border:1px solid var(--border);border-radius:var(--rs);padding:10px 14px;">For personal tracking only. Consult a professional before new training.</div>
+</div>
+
+<!-- INSTALL -->
+<div id="install" class="page">
+  <h2>INSTALL APP</h2>
+  <p class="sub">Add CALIPRO to your phone home screen for a native app experience.</p>
+  <div class="panel" style="border-color:rgba(63,255,160,.2);background:rgba(63,255,160,.03);">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--green);margin-bottom:12px;">ANDROID — CHROME (Easiest)</div>
+    <div class="install-step"><div class="is-n">1</div><div style="font-size:13px;">Send this HTML file to your phone (WhatsApp, email, Google Drive)</div></div>
+    <div class="install-step"><div class="is-n">2</div><div style="font-size:13px;">Open it in <strong>Chrome</strong> on Android</div></div>
+    <div class="install-step"><div class="is-n">3</div><div style="font-size:13px;">Tap the 3-dot menu top right — tap <strong>Add to Home Screen</strong></div></div>
+    <div class="install-step"><div class="is-n">4</div><div style="font-size:13px;">Tap Install — CALIPRO now lives on your home screen like a real app</div></div>
+    <button class="btn" style="width:100%;margin-top:12px;" onclick="triggerInstall()">Install Now (if Chrome detects it)</button>
+  </div>
+  <div class="panel" style="border-color:rgba(71,184,255,.2);background:rgba(71,184,255,.03);">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--a2);margin-bottom:12px;">BEST: HOST FREE ON GITHUB PAGES</div>
+    <div class="install-step"><div class="is-n">1</div><div style="font-size:13px;">Go to github.com — sign up free — create a new repository called calipro</div></div>
+    <div class="install-step"><div class="is-n">2</div><div style="font-size:13px;">Upload this file, rename it to <strong>index.html</strong></div></div>
+    <div class="install-step"><div class="is-n">3</div><div style="font-size:13px;">Go to Settings then Pages — set source to main branch — Save</div></div>
+    <div class="install-step"><div class="is-n">4</div><div style="font-size:13px;">Open yourname.github.io/calipro in Chrome on phone — install from the banner</div></div>
+    <div class="tip" style="margin-top:10px;margin-bottom:0;"><div class="tip-i">💡</div><div class="tip-t">GitHub Pages is free, takes 5 minutes, gives you full offline PWA support.</div></div>
+  </div>
+  <div class="panel" style="border-color:rgba(255,107,71,.2);background:rgba(255,107,71,.03);">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--a3);margin-bottom:12px;">iOS — SAFARI</div>
+    <div class="install-step"><div class="is-n">1</div><div style="font-size:13px;">Open the file or hosted URL in <strong>Safari</strong> — not Chrome on iOS</div></div>
+    <div class="install-step"><div class="is-n">2</div><div style="font-size:13px;">Tap the Share button (box with arrow) at the bottom</div></div>
+    <div class="install-step"><div class="is-n">3</div><div style="font-size:13px;">Scroll down — tap <strong>Add to Home Screen</strong> — name it CALIPRO — Add</div></div>
+  </div>
+</div>
+
+</main>
+
+<!-- WORKOUT OVERLAY -->
+<div class="wm" id="wmOverlay">
+  <div class="wm-hdr">
+    <button class="btn btng" style="padding:5px 11px;font-size:11px;" onclick="closeWM()">Exit</button>
+    <div class="wm-prog"><div class="wm-fill" id="wmFill" style="width:0%"></div></div>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);" id="wmCtr">0/0</div>
+  </div>
+  <div class="wm-body" id="wmBody"></div>
+  <div class="wm-ftr">
+    <button class="btn btng" onclick="wmPrev()">Prev</button>
+    <button class="btn btnb" onclick="wmSkipRest()">Skip Rest</button>
+    <button class="btn" onclick="wmNext()">Next</button>
+  </div>
+</div>
+
+<!-- EXERCISE MODAL -->
+<div class="modal-bg" id="exModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal"><button class="mc" onclick="document.getElementById('exModal').classList.remove('open')">x</button>
+    <div id="exModalBody"></div></div>
+</div>
+
+<!-- SKILL MODAL -->
+<div class="modal-bg" id="skModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal"><button class="mc" onclick="document.getElementById('skModal').classList.remove('open')">x</button>
+    <div id="skModalBody"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════ SVG ANIMATIONS ════
+var SVGS = {
+  pullup:'<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes pu{0%{transform:translateY(0)}100%{transform:translateY(-22px)}}.pb{animation:pu 1.4s ease-in-out infinite alternate;transform-origin:50% 18px}</style><line x1="8" y1="18" x2="92" y2="18" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><g class="pb"><circle cx="50" cy="46" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="30" y1="18" x2="43" y2="38" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="18" x2="57" y2="38" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="55" x2="50" y2="90" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="90" x2="41" y2="118" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="90" x2="59" y2="118" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  pushup:'<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><style>@keyframes pup{0%{transform:translateY(0)}100%{transform:translateY(-14px)}}.pu{animation:pup 1.4s ease-in-out infinite alternate}</style><line x1="10" y1="80" x2="130" y2="80" stroke="#32324a" stroke-width="2"/><g class="pu"><circle cx="112" cy="48" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="112" y1="57" x2="88" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="88" y1="70" x2="28" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="100" y1="58" x2="94" y2="78" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="76" y1="58" x2="68" y2="78" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="70" x2="18" y2="80" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  dip:'<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes dp{0%{transform:translateY(0)}100%{transform:translateY(-18px)}}.dg{animation:dp 1.4s ease-in-out infinite alternate}</style><line x1="20" y1="30" x2="20" y2="100" stroke="#32324a" stroke-width="3"/><line x1="100" y1="30" x2="100" y2="100" stroke="#32324a" stroke-width="3"/><g class="dg"><circle cx="60" cy="45" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="60" y1="54" x2="60" y2="88" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="65" x2="22" y2="45" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="65" x2="98" y2="45" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="88" x2="50" y2="118" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="88" x2="70" y2="118" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  planche:'<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><style>@keyframes pl{0%{transform:rotate(0deg)}100%{transform:rotate(-5deg)}}.pg{animation:pl 2s ease-in-out infinite alternate;transform-origin:35px 65px}</style><circle cx="35" cy="72" r="5" fill="#e8ff47" opacity=".5"/><circle cx="35" cy="52" r="5" fill="#e8ff47" opacity=".5"/><g class="pg"><circle cx="110" cy="58" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="110" y1="67" x2="70" y2="65" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="65" x2="35" y2="65" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="60" x2="70" y2="48" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="48" x2="55" y2="38" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="48" x2="85" y2="38" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="35" y1="65" x2="35" y2="52" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  frontlever:'<svg viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg"><style>@keyframes fl{0%{transform:translateY(0)}100%{transform:translateY(6px)}}.fl{animation:fl 2s ease-in-out infinite alternate}</style><line x1="50" y1="15" x2="80" y2="15" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><g class="fl"><circle cx="20" cy="50" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="29" y1="50" x2="65" y2="50" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="50" x2="115" y2="50" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="45" y1="45" x2="45" y2="35" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="45" y1="35" x2="35" y2="25" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="45" y1="35" x2="55" y2="25" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="15" x2="65" y2="47" stroke="#e8ff47" stroke-width="1.5" stroke-dasharray="3,2"/></g></svg>',
+  lsit:'<svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg"><style>@keyframes ls{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}.ls{animation:ls 1.6s ease-in-out infinite alternate}</style><line x1="25" y1="60" x2="25" y2="90" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><line x1="115" y1="60" x2="115" y2="90" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><g class="ls"><circle cx="70" cy="35" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="70" y1="44" x2="70" y2="68" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="65" x2="25" y2="65" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="65" x2="115" y2="65" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="68" x2="122" y2="68" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="122" y1="68" x2="128" y2="73" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  dragonflag:'<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg"><style>@keyframes df{0%{transform:rotate(-15deg)}100%{transform:rotate(-50deg)}}.df{animation:df 2s ease-in-out infinite alternate;transform-origin:30px 100px}</style><rect x="22" y="90" width="16" height="30" rx="4" fill="#1d1d2a" stroke="#32324a" stroke-width="2"/><g class="df"><circle cx="30" cy="70" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="30" y1="79" x2="30" y2="100" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="88" x2="18" y2="82" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="88" x2="42" y2="82" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="100" x2="30" y2="130" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  handstand:'<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><style>@keyframes hs{0%{transform:rotate(0deg)}100%{transform:rotate(3deg)}}.hs{animation:hs 1.8s ease-in-out infinite alternate;transform-origin:50px 130px}</style><line x1="10" y1="130" x2="90" y2="130" stroke="#32324a" stroke-width="2"/><g class="hs"><circle cx="50" cy="115" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="50" y1="106" x2="50" y2="75" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="84" x2="35" y2="75" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="84" x2="65" y2="75" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="75" x2="35" y2="50" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="75" x2="65" y2="50" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="35" y1="50" x2="30" y2="130" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="50" x2="70" y2="130" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  squat:'<svg viewBox="0 0 110 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes sq{0%{transform:translateY(0)}50%{transform:translateY(18px)}100%{transform:translateY(0)}}.sq{animation:sq 2s ease-in-out infinite;transform-origin:55px 80px}</style><line x1="10" y1="130" x2="100" y2="130" stroke="#32324a" stroke-width="2"/><g class="sq"><circle cx="55" cy="28" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="55" y1="37" x2="55" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="50" x2="38" y2="44" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="50" x2="72" y2="44" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="70" x2="44" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="70" x2="66" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="44" y1="105" x2="42" y2="130" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="66" y1="105" x2="68" y2="130" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  muscleup:'<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes mu{0%{transform:translateY(25px)}40%{transform:translateY(0px)}70%{transform:translateY(-5px) rotate(-15deg)}100%{transform:translateY(0px) rotate(0deg)}}.mu{animation:mu 2.2s ease-in-out infinite;transform-origin:50px 20px}</style><line x1="8" y1="18" x2="92" y2="18" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><g class="mu"><circle cx="50" cy="40" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="35" y1="18" x2="43" y2="32" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="18" x2="57" y2="32" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="49" x2="50" y2="82" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="82" x2="40" y2="112" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="82" x2="60" y2="112" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  row:'<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><style>@keyframes rw{0%{transform:translateX(0)}100%{transform:translateX(12px)}}.rw{animation:rw 1.4s ease-in-out infinite alternate}</style><line x1="10" y1="70" x2="130" y2="70" stroke="#32324a" stroke-width="2" stroke-dasharray="6,4"/><line x1="20" y1="50" x2="20" y2="72" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><g class="rw"><circle cx="100" cy="35" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="100" y1="44" x2="70" y2="52" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="52" x2="22" y2="52" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="80" y1="48" x2="75" y2="30" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="48" x2="55" y2="30" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="52" x2="65" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="52" x2="75" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  hold:'<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes ho{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}.ho{animation:ho 2s ease-in-out infinite}</style><g class="ho"><circle cx="50" cy="25" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="50" y1="34" x2="50" y2="72" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="48" x2="32" y2="60" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="48" x2="68" y2="60" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="72" x2="40" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="72" x2="60" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="40" y1="105" x2="38" y2="128" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="105" x2="62" y2="128" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  stretch:'<svg viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg"><style>@keyframes st{0%{transform:rotate(0deg)}100%{transform:rotate(20deg)}}.st{animation:st 2.5s ease-in-out infinite alternate;transform-origin:55px 50px}</style><g class="st"><circle cx="55" cy="22" r="9" fill="none" stroke="#3fffa0" stroke-width="2"/><line x1="55" y1="31" x2="55" y2="65" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="42" x2="30" y2="58" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="42" x2="80" y2="30" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="65" x2="42" y2="98" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="65" x2="68" y2="98" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="42" y1="98" x2="40" y2="120" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="68" y1="98" x2="70" y2="120" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  ride:'<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg"><style>@keyframes rd{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.rdw{animation:rd 1.2s linear infinite;transform-origin:38px 88px}.rdw2{animation:rd 1.2s linear infinite;transform-origin:102px 88px}</style><circle class="rdw" cx="38" cy="88" r="22" fill="none" stroke="#32324a" stroke-width="3"/><circle cx="38" cy="88" r="3" fill="#e8ff47"/><circle class="rdw2" cx="102" cy="88" r="22" fill="none" stroke="#32324a" stroke-width="3"/><circle cx="102" cy="88" r="3" fill="#e8ff47"/><line x1="38" y1="88" x2="70" y2="72" stroke="#e8ff47" stroke-width="2"/><line x1="70" y1="72" x2="102" y2="88" stroke="#e8ff47" stroke-width="2"/><line x1="70" y1="72" x2="72" y2="52" stroke="#e8ff47" stroke-width="2"/><line x1="60" y1="52" x2="84" y2="52" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="38" r="9" fill="none" stroke="#a3ff47" stroke-width="2"/><line x1="92" y1="47" x2="80" y2="55" stroke="#a3ff47" stroke-width="2"/><line x1="80" y1="55" x2="72" y2="52" stroke="#a3ff47" stroke-width="2"/><line x1="80" y1="50" x2="70" y2="40" stroke="#a3ff47" stroke-width="2"/></svg>'
+};
+
+var EX_INFO = {
+  pullup:{muscles:['Lats','Biceps','Forearms','Core'],cues:['Start from a dead hang with arms fully extended','Drive elbows down toward your hips, not backward','Chin clears bar or chest touches it at the top','Lower slowly for 2 to 3 seconds back to dead hang']},
+  pushup:{muscles:['Chest','Triceps','Shoulders','Core'],cues:['Hands shoulder-width, body straight as a plank','Lower chest to floor for full range of motion','Keep elbows at 45 degrees, not flared wide','Lock out fully at top with scapular protraction']},
+  dip:{muscles:['Triceps','Chest','Shoulders'],cues:['Full depth where shoulders go below elbows','Lean slightly forward for more chest involvement','Control the descent for at least 2 seconds','Full extension at top without hyperextending joints']},
+  planche:{muscles:['Shoulders','Triceps','Core','Chest'],cues:['Protract scapulae fully, push away from the floor','Lean shoulders forward past your hands','Keep arms perfectly straight throughout','Body stays rigid and parallel to the ground']},
+  frontlever:{muscles:['Lats','Core','Shoulders','Biceps'],cues:['Start from an inverted hang and lower slowly','Keep arms completely straight throughout','Body forms a rigid plank parallel to the floor','Squeeze everything including lats, abs, glutes, and quads']},
+  lsit:{muscles:['Core','Hip Flexors','Triceps','Shoulders'],cues:['Push down hard through bars or parallettes','Legs straight and together with toes pointed','Hips elevated so body forms an L shape','Hold for maximum time then rest and repeat']},
+  dragonflag:{muscles:['Core','Lats','Glutes','Spinal Erectors'],cues:['Only upper back touches the bench or bar','Grip firmly and pull down to create full-body tension','Keep body rigid like a flag with no piking at the hip','Lower slowly and stop just before touching the surface']},
+  handstand:{muscles:['Shoulders','Triceps','Core','Wrists'],cues:['Wrists directly under shoulders to stack joints','Engage core fully and squeeze glutes throughout','Look between your hands, not at the floor ahead','Use fingertips pressing into ground to adjust balance']},
+  squat:{muscles:['Quads','Glutes','Hamstrings','Core'],cues:['Keep foot of working leg flat on the floor','Knee tracks over toes without caving inward','Go as deep as mobility allows, aiming for full depth','Control descent then drive through heel to stand']},
+  muscleup:{muscles:['Lats','Chest','Triceps','Core'],cues:['Use a false grip where palm goes over the bar','Pull explosively then drive elbows up and back','At bar level push forward and press up into dip','Smooth out the transition to avoid the chicken wing']},
+  row:{muscles:['Lats','Biceps','Rear Delts','Core'],cues:['Body stays straight and rigid with no sagging hips','Pull chest to the bar or surface','Squeeze shoulder blades together at top of movement','Lower slowly under full control for maximum benefit']},
+  hold:{muscles:['Core','Full Body Tension'],cues:['Maintain full body tension throughout the entire hold','Breathe steadily and never hold your breath','Keep the position until form starts to break','Quality over duration every single time']},
+  stretch:{muscles:['Hip Flexors','Hamstrings','Shoulders','Wrists'],cues:['Move slowly into the stretch, never bounce','Breathe deeply into the restriction and let it release','Hold each position for 45 to 90 seconds minimum','Discomfort means progress, pain means stop immediately']},
+  ride:{muscles:['Quads','Glutes','Calves','Cardiovascular'],cues:['Keep a smooth and round pedal stroke throughout','Zone 2 means you can hold a full conversation','Slight forward lean with elbows soft and relaxed','Increase resistance gradually as fitness improves']}
+};
+
+function getVisualType(name) {
+  var n = name.toLowerCase();
+  if (/pull.?up|pullup/.test(n)) return 'pullup';
+  if (/push.?up|pushup|pseudo/.test(n)) return 'pushup';
+  if (/dip/.test(n)) return 'dip';
+  if (/planche/.test(n)) return 'planche';
+  if (/front lever|fl hold|fl pull/.test(n)) return 'frontlever';
+  if (/l.?sit|v.?sit/.test(n)) return 'lsit';
+  if (/dragon flag/.test(n)) return 'dragonflag';
+  if (/handstand|hspu/.test(n)) return 'handstand';
+  if (/squat|pistol/.test(n)) return 'squat';
+  if (/muscle.?up/.test(n)) return 'muscleup';
+  if (/row/.test(n)) return 'row';
+  if (/bike|ride|cycl|spin/.test(n)) return 'ride';
+  if (/stretch|mobil|hip flex|pigeon|dislocat|rotation|wrist|foam/.test(n)) return 'stretch';
+  return 'hold';
+}
+
+function getVizEmoji(type) {
+  var m = {pullup:'⬆️',pushup:'💪',dip:'↕️',planche:'🤸',frontlever:'🔄',lsit:'💺',dragonflag:'🐉',handstand:'🤚',squat:'🦵',muscleup:'🆙',row:'🏋️',hold:'⏱',stretch:'🧘',ride:'🚴'};
+  return m[type] || '💪';
+}
+
+// Use a global array index to avoid string escaping issues in onclick
+var EX_REGISTRY = [];
+
+function registerEx(ex) {
+  EX_REGISTRY.push(ex);
+  return EX_REGISTRY.length - 1;
+}
+
+function showExByIdx(idx) {
+  var ex = EX_REGISTRY[idx];
+  if (!ex) return;
+  var vt = getVisualType(ex.n);
+  var svg = SVGS[vt] || SVGS.hold;
+  var info = EX_INFO[vt] || EX_INFO.hold;
+  var html = '<h3 style="color:var(--acc)">' + ex.n + '</h3>';
+  html += '<div style="font-family:\'DM Mono\',monospace;font-size:12px;color:var(--a2);margin-bottom:12px;">' + ex.s + '</div>';
+  html += '<div class="ex-visual"><div class="ex-svg-wrap">' + svg + '</div>';
+  html += '<div style="margin-bottom:8px;">' + info.muscles.map(function(m){return '<span class="m-tag">'+m+'</span>';}).join('') + '</div></div>';
+  html += '<div class="lbl" style="margin-bottom:8px;">Form Cues</div><div>';
+  info.cues.forEach(function(c,i){html += '<div class="cue-item"><div class="cue-n">'+(i+1)+'</div><div>'+c+'</div></div>';});
+  html += '</div>';
+  if (ex.note) html += '<div class="tip" style="margin-top:12px;"><div class="tip-i">💡</div><div class="tip-t">'+ex.note+'</div></div>';
+  document.getElementById('exModalBody').innerHTML = html;
+  document.getElementById('exModal').classList.add('open');
+}
+
+// ════ DATA ════
+var DOW = (new Date().getDay() + 6) % 7;
+
+function weekSeed() {
+  var d = new Date();
+  var jan = new Date(d.getFullYear(), 0, 1);
+  return Math.floor((d - jan) / 604800000);
+}
+var WSEED = weekSeed();
+
+function seededRand(seed, i) {
+  var x = Math.sin(seed * 9301 + (i + 1) * 49297) * 233280;
+  return x - Math.floor(x);
+}
+
+function pickRandom(pool, n, offset) {
+  var arr = pool.slice();
+  var picks = [];
+  for (var i = 0; i < Math.min(n, arr.length); i++) {
+    var idx = Math.floor(seededRand(WSEED, offset + i) * arr.length);
+    idx = idx % arr.length;
+    picks.push(arr.splice(idx, 1)[0]);
+  }
+  return picks;
+}
+
+var POOLS = {
+  skill_pull:[
+    {n:'Tuck FL Hold',s:'4x12s',note:'Extend slowly from tuck. You are close to advanced tuck.',tag:'s'},
+    {n:'Advanced Tuck FL Hold',s:'4x10s',note:'Hips slightly extended beyond tuck. Keep arms locked.',tag:'s'},
+    {n:'Front Lever Negatives',s:'3x5s lower',note:'Control descent from inverted hang. No dropping.',tag:'st'},
+    {n:'Clean Bar Muscle-Ups',s:'3x3-5',note:'No kip. False grip. Control the transition smoothly.',tag:'s'},
+    {n:'Explosive Chest-to-Bar Pull-Ups',s:'4x5',note:'Max speed up, 3 seconds down. Build pull power.',tag:'st'},
+    {n:'One-Leg Front Lever',s:'4x10s each',note:'Keep non-working leg tucked tight against chest.',tag:'s'},
+  ],
+  pull:[
+    {n:'Wide-Grip Pull-Ups',s:'3x10-12',note:'Lat width focus. 3 second negatives.',tag:'h'},
+    {n:'Archer Pull-Ups',s:'2x6 each',note:'Shift weight laterally at top. One-arm pull prep.',tag:'st'},
+    {n:'Typewriter Pull-Ups',s:'3x5 each',note:'Slow lateral slide across the bar at top.',tag:'st'},
+    {n:'Close-Grip Chin-Ups',s:'3x10',note:'Supinated grip. Heavy bicep focus.',tag:'h'},
+    {n:'Commando Pull-Ups',s:'3x8',note:'Alternate chin sides on a parallel grip.',tag:'h'},
+    {n:'Mixed-Grip Pull-Ups',s:'3x8',note:'One overhand, one underhand. Unilateral prep.',tag:'st'},
+  ],
+  core:[
+    {n:'Hollow Body Hold',s:'3x30s',note:'Foundation of every advanced calisthenics skill.',tag:'st'},
+    {n:'Dragon Flag Negatives',s:'4x5 slow',note:'Tuck then advanced tuck. Control is everything.',tag:'s'},
+    {n:'L-Sit on Parallettes',s:'4x max hold',note:'Work toward full 20 second extension.',tag:'s'},
+    {n:'Hanging Leg Raises',s:'3x12',note:'Posterior tilt at top. No swinging at all.',tag:'h'},
+    {n:'V-Ups',s:'3x15',note:'Keep legs straight. Hip flexor and core combo.',tag:'h'},
+    {n:'Dragon Flag Full Reps',s:'3x8',note:'Full extension from shoulder level. Controlled.',tag:'st'},
+    {n:'Planche Lean Holds',s:'4x15s',note:'Max forward lean. Full scapular protraction.',tag:'s'},
+    {n:'Ab Wheel Rollouts',s:'3x10',note:'Full extension then pull back with lats.',tag:'st'},
+  ],
+  skill_push:[
+    {n:'Planche Leans',s:'4x15s',note:'Max forward lean. Full scapular protraction throughout.',tag:'s'},
+    {n:'Tuck Planche Hold',s:'4x10s',note:'Tight tuck. Hips high. Arms completely locked.',tag:'s'},
+    {n:'Pseudo Planche Push-Ups',s:'3x8',note:'Fingers pointing back. Hollow body position.',tag:'st'},
+    {n:'Wall HSPU Negatives',s:'4x5 slow',note:'Lower head to floor over 5 seconds. Build overhead strength.',tag:'st'},
+    {n:'Planche Push-Up Negatives',s:'3x3 slow',note:'5 second lowering phase. Build tendons carefully.',tag:'s'},
+    {n:'Advanced Tuck Planche',s:'3x8s',note:'Hips slightly extended beyond the basic tuck.',tag:'s'},
+  ],
+  push:[
+    {n:'Archer Push-Ups',s:'3x8 each',note:'One-arm push-up prep. Great chest and shoulder builder.',tag:'h'},
+    {n:'Chair Dips',s:'3x15',note:'Add a backpack for extra load when this becomes easy.',tag:'h'},
+    {n:'Pike Push-Ups',s:'3x12',note:'Handstand push-up prep. Shoulder antagonist balance.',tag:'h'},
+    {n:'Diamond Push-Ups',s:'3x12',note:'Hands together in a diamond shape. Tricep focused.',tag:'h'},
+    {n:'Wide Push-Ups',s:'3x15',note:'Hands wide apart. Chest emphasis.',tag:'h'},
+    {n:'Decline Push-Ups',s:'3x12',note:'Feet elevated. Upper chest and shoulders targeted.',tag:'h'},
+  ],
+  legs:[
+    {n:'Pistol Squat',s:'3x5 each',note:'Full range of motion. Use wall assist if needed.',tag:'st'},
+    {n:'Dragon Squat',s:'3x8 each',note:'Swing leg behind. Hip mobility plus knee strength.',tag:'st'},
+    {n:'Bulgarian Split Squat',s:'3x10 each',note:'Knee tracks over toe. Rear foot elevated on surface.',tag:'h'},
+    {n:'Single-Leg Calf Raise',s:'3x15 each',note:'Full range of motion. Improves climbing footwork.',tag:'h'},
+    {n:'Nordic Curl Negatives',s:'3x5',note:'Anchor feet and lower yourself slowly. The hamstring king.',tag:'st'},
+    {n:'Shrimp Squat',s:'3x5 each',note:'Rear knee bent behind you. Harder than pistol squat.',tag:'st'},
+    {n:'Jump Squats',s:'3x10',note:'Explosive power. Land softly to protect joints.',tag:'h'},
+    {n:'Single-Leg Hip Thrust',s:'3x12 each',note:'Glute focus. Full hip extension at top.',tag:'h'},
+  ],
+  mobility:[
+    {n:'Hip Flexor Stretch',s:'2x60s each',note:'Critical for front lever and L-sit depth.',tag:null},
+    {n:'Pigeon Pose',s:'2x90s each',note:'Hip mobility for pistol and dragon squats.',tag:null},
+    {n:'Wrist Flexor Stretch',s:'2x60s',note:'Non-negotiable after every climbing session.',tag:null},
+    {n:'Shoulder Dislocates',s:'3x10',note:'Band or stick. Essential for planche shoulder health.',tag:null},
+    {n:'Thoracic Spine Rotation',s:'2x10 each',note:'Improves posture for overhang climbing.',tag:null},
+    {n:'Finger Extension Band',s:'2x20',note:'Antagonist work. Prevents tendinopathy.',tag:null},
+    {n:'Pancake Stretch',s:'2x60s',note:'Seated wide-leg forward fold. Hip flexibility.',tag:null},
+  ]
+};
+
+function buildDay(i) {
+  var s = WSEED * 7 + i;
+  var days = [
+    {name:'Monday',short:'MON',badge:'h',col:'var(--green)',note:'Pull-up bar, parallettes, and chairs. Front lever, muscle-up, and dragon flag day.',
+     blocks:[
+      {label:'Skill Pull Work (15 min)',exs:pickRandom(POOLS.skill_pull,3,s*10)},
+      {label:'Pull-Up Volume (15 min)',exs:pickRandom(POOLS.pull,3,s*10+3)},
+      {label:'Core (15 min)',exs:pickRandom(POOLS.core,3,s*10+6)},
+      {label:'Cool Down',exs:pickRandom(POOLS.mobility,2,s*10+9)},
+     ]},
+    {name:'Tuesday',short:'TUE',badge:'c',col:'var(--a2)',note:'Planche block before climbing for 20 minutes max. Push antagonist work after.',
+     blocks:[
+      {label:'Pre-Climb Planche (20 min)',exs:pickRandom(POOLS.skill_push,3,s*10)},
+      {label:'Climbing Session (35 min)',exs:[
+        {n:'Warm-Up Routes',s:'10 min',note:'2 to 3 grades below max. Footwork focus.',tag:null},
+        {n:'Project Climbs',s:'Main session',note:'Work your hard problems and routes.',tag:null},
+        {n:'Volume Laps',s:'Last 10 min',note:'Easier routes for endurance pump.',tag:null},
+      ]},
+      {label:'Post-Climb Stretch (10 min)',exs:pickRandom(POOLS.mobility,2,s*10+40)},
+     ]},
+    {name:'Wednesday',short:'WED',badge:'c',col:'var(--a2)',note:'Climbing first then lower body. Legs do not affect climbing performance at all.',
+     blocks:[
+      {label:'Climbing Session (35 min)',exs:[
+        {n:'Warm-Up + Hangboard',s:'10 min',note:'Half-crimp and open-hand. Not maximum effort.',tag:null},
+        {n:'Volume Focus Climbing',s:'25 min',note:'Quantity over intensity today.',tag:null},
+      ]},
+      {label:'Lower Body (20 min)',exs:pickRandom(POOLS.legs,4,s*10)},
+      {label:'Mobility',exs:pickRandom(POOLS.mobility,2,s*10+50)},
+     ]},
+    {name:'Thursday',short:'THU',badge:'r',col:'var(--muted)',note:'Full recovery day. Muscles grow during rest, not during training. Do not skip this.',
+     blocks:[
+      {label:'Optional Light Movement',exs:[
+        {n:'Walk or Easy Hike',s:'20 min optional',note:'Stay active without taxing your nervous system.',tag:null},
+        {n:'Hip Flexor Stretch',s:'2x60s each',note:'Critical for front lever and L-sit.',tag:null},
+        {n:'Pigeon Pose',s:'2x90s each',note:'Hip mobility for squats and kicks.',tag:null},
+        {n:'Shoulder Dislocates',s:'3x10',note:'Band or stick. Planche shoulder health.',tag:null},
+        {n:'Thoracic Spine Rotation',s:'2x10 each',note:'Improves overhang posture for climbing.',tag:null},
+      ]},
+     ]},
+    {name:'Friday',short:'FRI',badge:'h',col:'var(--acc)',note:'Pull-up bar, parallettes, and chairs at home. Hypertrophy focus with skill maintenance.',
+     blocks:[
+      {label:'Push (20 min)',exs:pickRandom(POOLS.push,3,s*10).concat(pickRandom(POOLS.skill_push,1,s*10+60))},
+      {label:'Pull (20 min)',exs:pickRandom(POOLS.pull,3,s*10+10).concat(pickRandom(POOLS.skill_pull,1,s*10+70))},
+      {label:'Core (15 min)',exs:pickRandom(POOLS.core,3,s*10+20)},
+     ]},
+    {name:'Saturday',short:'SAT',badge:'b',col:'var(--a3)',note:'Zone 2 cycling. Active recovery and cardio base building. Keep it comfortable.',
+     blocks:[
+      {label:'Bike Session (45-50 min)',exs:[
+        {n:'Warm-Up Spin',s:'10 min easy',note:'Low resistance. Breathe through your nose.',tag:null},
+        {n:'Zone 2 Steady Ride',s:'30-35 min',note:'Conversational pace. You should speak full sentences.',tag:null},
+        {n:'Cool Down',s:'5 min',note:'Easy spin with diaphragmatic breathing.',tag:null},
+      ]},
+      {label:'Post-Ride Stretch (see Stretch tab)',exs:[
+        {n:'Quad and Hip Flexor Stretch',s:'2x60s each',note:'Counteract cycling hip flexor shortening.',tag:null},
+        {n:'Pigeon Pose',s:'2x90s each',note:'IT band and glute release after riding.',tag:null},
+        {n:'Wrist and Shoulder Rehab',s:'5 min',note:'Keep joints healthy before Sunday climbing.',tag:null},
+      ]},
+     ]},
+    {name:'Sunday',short:'SUN',badge:'c',col:'var(--a2)',note:'Hardest climbing day then handstand training. Pre-fatigue makes balance work sharper.',
+     blocks:[
+      {label:'Climbing Peak Effort (35 min)',exs:[
+        {n:'Hard Bouldering or Projects',s:'Main session',note:'Hardest moves of the week. Give everything.',tag:null},
+        {n:'Campus Board if Available',s:'3x4 moves',note:'Explosive contact strength for dynamic moves.',tag:'st'},
+      ]},
+      {label:'Handstand Training (20 min)',exs:[
+        {n:'Wrist Warm-Up',s:'3 min',note:'Non-negotiable before any handstand work.',tag:null},
+        {n:'Wall Handstand Hold',s:'4x max',note:'Chest to wall. Press arms fully straight.',tag:'s'},
+        {n:'Kick-Up Practice',s:'3x5 attempts',note:'Control the entry. Do not just kick and hope.',tag:'s'},
+        {n:'Freestanding Handstand Attempts',s:'5 min',note:'3 to 5 seconds is a win. Progress is weekly.',tag:'s'},
+      ]},
+     ]},
+  ];
+  return days[i];
+}
+
+var SKILLS = [
+  {id:'fl',name:'Front Lever',cat:'pull',e:'🔄',cur:'One-Leg (improving)',col:'var(--a2)',xp:15,desc:'Horizontal hold on a bar requiring immense lat strength, core, and full-body tension.',prereq:'8 or more pull-ups, hollow body hold 30 seconds',steps:[{t:'Tuck FL 15s clean',d:'b'},{t:'Advanced Tuck FL 12s',d:'b'},{t:'One-Leg FL 10s clean form',d:'i'},{t:'Straddle FL 8s',d:'i'},{t:'Full FL 5s',d:'a'},{t:'FL Pull-Ups x3',d:'e'}]},
+  {id:'mu',name:'Muscle-Up',cat:'pull',e:'⬆️',cur:'Can do - refining form',col:'var(--green)',xp:12,desc:'Pull-up plus dip transition. False grip and strict form make it a genuine skill.',prereq:'10 or more chest-to-bar pull-ups, 15 or more dips',steps:[{t:'Chest-to-bar PU x8',d:'b'},{t:'Muscle-Up with band x5',d:'b'},{t:'Clean bar MU x3 strict',d:'i'},{t:'Clean bar MU x5',d:'i'},{t:'Ring MU x3',d:'a'},{t:'Strict MU x10',d:'e'}]},
+  {id:'pl',name:'Planche',cat:'push',e:'🤸',cur:'Lean and early tuck',col:'var(--acc)',xp:20,desc:'Body horizontal, hands only. One to three years of dedicated training required.',prereq:'20 or more push-ups, wrist mobility, hollow body',steps:[{t:'Planche Lean 15s',d:'b'},{t:'Tuck Planche 10s',d:'i'},{t:'Advanced Tuck 8s',d:'i'},{t:'Straddle 5s',d:'a'},{t:'Half-Lay 3s',d:'a'},{t:'Full Planche 3s',d:'e'}]},
+  {id:'hs',name:'Handstand',cat:'balance',e:'🤚',cur:'Wall hold training',col:'var(--purple)',xp:12,desc:'Wall-supported first then freestanding. Transfers to HSPU and one-arm handstand.',prereq:'Wrist mobility, shoulder strength, core control',steps:[{t:'Wall HS Hold 30s',d:'b'},{t:'Chest-to-wall HS 20s',d:'b'},{t:'Freestanding HS 5s',d:'i'},{t:'Freestanding HS 15s',d:'i'},{t:'HS Walk 10 steps',d:'a'},{t:'One-Arm HS 3s',d:'e'}]},
+  {id:'hspu',name:'HSPU',cat:'push',e:'🙌',cur:'Pike push-ups',col:'var(--acc)',xp:15,desc:'Overhead press from handstand position. Requires handstand stability first.',prereq:'Freestanding HS 10 seconds, 10 pike push-ups',steps:[{t:'Pike PU x12',d:'b'},{t:'Elevated Pike HSPU x10',d:'b'},{t:'Wall HSPU partial x5',d:'i'},{t:'Full Wall HSPU x5',d:'i'},{t:'Freestanding HSPU x1',d:'a'},{t:'Deficit HSPU x5',d:'e'}]},
+  {id:'oap',name:'One-Arm Push-Up',cat:'push',e:'✊',cur:'Archer push-ups',col:'var(--a3)',xp:15,desc:'Single-arm push-up with body straight. Requires 30 or more standard push-ups.',prereq:'30 or more push-ups, 10 archer push-ups each side',steps:[{t:'Archer PU x8 each',d:'b'},{t:'Elevated OAP x5',d:'i'},{t:'OAP on knees x5',d:'i'},{t:'Full OAP x3',d:'a'},{t:'OAP x5 clean',d:'a'},{t:'Plyometric OAP x3',d:'e'}]},
+  {id:'df',name:'Dragon Flag',cat:'core',e:'🐉',cur:'Tuck negatives',col:'var(--a3)',xp:12,desc:'Bruce Lee signature move. Only upper back touches the floor. Excellent front lever feeder.',prereq:'Hollow body 30 seconds, 10 hanging leg raises',steps:[{t:'Hollow Body 30s',d:'b'},{t:'Lying Leg Raises slow x10',d:'b'},{t:'Tuck Dragon Flag x5',d:'b'},{t:'Advanced Tuck DF x5',d:'i'},{t:'Single-Leg DF x5',d:'i'},{t:'Full Dragon Flag x5',d:'a'}]},
+  {id:'lsit',name:'L-Sit and V-Sit',cat:'core',e:'💺',cur:'Partial L-sit',col:'var(--a2)',xp:10,desc:'Straight-arm compression hold on parallettes. Direct carryover to planche.',prereq:'Dip support hold 30 seconds, basic core strength',steps:[{t:'Tuck L-Sit 15s',d:'b'},{t:'One-Leg L-Sit 10s',d:'b'},{t:'Full L-Sit 10s',d:'i'},{t:'L-Sit 20s clean',d:'i'},{t:'Straddle L-Sit 10s',d:'a'},{t:'V-Sit 5s',d:'e'}]},
+  {id:'hf',name:'Human Flag',cat:'push',e:'🚩',cur:'Not started',col:'var(--purple)',xp:20,desc:'Body horizontal on a vertical pole. One arm pushes, one pulls. Very visual and impressive.',prereq:'Wall HSPU x5, side plank 60 seconds, strong obliques',steps:[{t:'Side Plank 60s each',d:'b'},{t:'Elevated Side Plank 45s',d:'b'},{t:'Tuck Human Flag 5s',d:'i'},{t:'Assisted Flag 10s',d:'i'},{t:'Straddle Flag 5s',d:'a'},{t:'Full Human Flag 5s',d:'e'}]},
+  {id:'hefesto',name:'Hefesto',cat:'pull',e:'⚡',cur:'Not started',col:'var(--purple)',xp:25,desc:'Reverse muscle-up on rings. Extremely rare skill that requires elite strength.',prereq:'10 clean ring muscle-ups, ring dips x15',steps:[{t:'Ring Dips x15',d:'i'},{t:'Ring MU x5',d:'a'},{t:'Negative Hefesto assisted x3',d:'a'},{t:'Partial Hefesto x3',d:'e'},{t:'Full Hefesto x1',d:'e'},{t:'Hefesto x3 consecutive',d:'e'}]},
+  {id:'oapu',name:'One-Arm Pull-Up',cat:'pull',e:'☝️',cur:'Archer pull-ups',col:'var(--green)',xp:25,desc:'The elite pull skill. Most athletes need 3 to 5 years. Typewriter and archer pull-ups are your feeders.',prereq:'15 or more pull-ups, 10 typewriter pull-ups each side',steps:[{t:'Typewriter PU x8 each',d:'i'},{t:'Archer PU x5 each',d:'i'},{t:'Band-Assisted OAP x5',d:'a'},{t:'OAP Negative 5s x3',d:'a'},{t:'Half OAP x3',d:'e'},{t:'Full OAP x1',d:'e'}]},
+  {id:'ds',name:'Dragon Squat',cat:'legs',e:'🦵',cur:'Working on it',col:'var(--green)',xp:10,desc:'Squat then sweep leg behind. Combines deep hip mobility with serious knee strength.',prereq:'Full squat, hip external rotation flexibility',steps:[{t:'Deep Squat Hold 60s',d:'b'},{t:'Hip 90-90 Stretch',d:'b'},{t:'Dragon Squat Assisted x5',d:'i'},{t:'Dragon Squat Bodyweight x5',d:'i'},{t:'Dragon Squat x10',d:'a'},{t:'Weighted Dragon Squat x5',d:'e'}]},
+];
+
+var TIERED_ACHS = [
+  {id:'sessions',icon:'💪',name:'Session Logger',tiers:[{n:'Bronze',t:1,xp:30,d:'Log 1 session'},{n:'Silver',t:10,xp:75,d:'Log 10 sessions'},{n:'Gold',t:50,xp:200,d:'Log 50 sessions'}],get:function(){return logs.filter(function(l){return l.isW;}).length;}},
+  {id:'streak',icon:'🔥',name:'On Fire',tiers:[{n:'Bronze',t:3,xp:40,d:'3-day streak'},{n:'Silver',t:14,xp:100,d:'14-day streak'},{n:'Gold',t:30,xp:250,d:'30-day streak'}],get:function(){return calcStreak();}},
+  {id:'climbing',icon:'🧗',name:'Climber',tiers:[{n:'Bronze',t:5,xp:50,d:'5 climbing sessions'},{n:'Silver',t:20,xp:120,d:'20 sessions'},{n:'Gold',t:50,xp:300,d:'50 sessions'}],get:function(){return logs.filter(function(l){return l.type==='Climbing';}).length;}},
+  {id:'skills',icon:'🤸',name:'Skill Master',tiers:[{n:'Bronze',t:3,xp:40,d:'3 skill steps done'},{n:'Silver',t:15,xp:100,d:'15 steps done'},{n:'Gold',t:40,xp:250,d:'40 steps done'}],get:function(){return Object.values(sp).filter(Boolean).length;}},
+  {id:'protein',icon:'💚',name:'Protein King',tiers:[{n:'Bronze',t:5,xp:30,d:'Hit protein goal 5 days'},{n:'Silver',t:20,xp:80,d:'20 days on target'},{n:'Gold',t:50,xp:200,d:'50 days on target'}],get:function(){return parseInt(localStorage.getItem('cp4_pd')||'0');}},
+  {id:'xpach',icon:'⚡',name:'XP Hunter',tiers:[{n:'Bronze',t:100,xp:0,d:'Earn 100 XP'},{n:'Silver',t:500,xp:0,d:'Earn 500 XP'},{n:'Gold',t:2000,xp:0,d:'Earn 2000 XP'}],get:function(){return xp;}},
+];
+
+var MEALS_PLAN = [
+  {t:'07:00',i:'🍳',title:'Breakfast',desc:'4 eggs plus 80g oats plus banana plus coffee',mac:'55g P, 75g C, 22g F'},
+  {t:'10:00',i:'🥛',title:'Snack',desc:'Greek yogurt 200g plus nuts plus honey',mac:'20g P, 25g C, 12g F'},
+  {t:'13:00',i:'🍚',title:'Lunch',desc:'150g chicken plus basmati rice 100g plus greens',mac:'45g P, 70g C, 14g F'},
+  {t:'16:00',i:'🍌',title:'Pre-Workout',desc:'1.5 scoops whey plus oat milk plus banana',mac:'40g P, 55g C, 5g F'},
+  {t:'19:30',i:'🥩',title:'Dinner',desc:'200g lean beef or tuna plus sweet potato plus broccoli',mac:'55g P, 60g C, 15g F'},
+  {t:'21:30',i:'🌙',title:'Evening',desc:'Cottage cheese 200g plus walnuts plus dark chocolate',mac:'30g P, 15g C, 10g F'},
+];
+
+var FOOD = [
+  {n:'3 Eggs',p:18},{n:'Chicken 150g',p:45},{n:'Tuna 150g',p:40},
+  {n:'Whey Shake',p:28},{n:'Cottage Cheese',p:25},{n:'Greek Yogurt',p:20},
+  {n:'Almonds 30g',p:8},{n:'Beef 150g',p:40},{n:'Salmon 150g',p:37},
+  {n:'Lentils 150g',p:14},{n:'Egg Whites x4',p:16},{n:'Chickpeas',p:12},
+];
+
+var MM = [
+  {id:'shoulders',label:'Shoulders',f:['ff-sh-l','ff-sh-r'],b:['fb-tr-l','fb-tr-r']},
+  {id:'chest',label:'Chest',f:['ff-ch-l','ff-ch-r'],b:[]},
+  {id:'abs',label:'Abs and Core',f:['ff-ab-l','ff-ab-r','ff-ab-l2','ff-ab-r2'],b:[]},
+  {id:'biceps',label:'Biceps',f:['ff-bi-l','ff-bi-r'],b:[]},
+  {id:'triceps',label:'Triceps',f:[],b:['fb-tc-l','fb-tc-r']},
+  {id:'lats',label:'Lats',f:[],b:['fb-la-l','fb-la-r']},
+  {id:'forearms',label:'Forearms',f:['ff-fo-l','ff-fo-r'],b:[]},
+  {id:'glutes',label:'Glutes',f:[],b:['fb-gl-l','fb-gl-r']},
+  {id:'quads',label:'Quads',f:['ff-qu-l','ff-qu-r'],b:[]},
+  {id:'hamstrings',label:'Hamstrings',f:[],b:['fb-ha-l','fb-ha-r']},
+  {id:'calves',label:'Calves',f:['ff-ca-l','ff-ca-r'],b:['fb-ca-l','fb-ca-r']},
+];
+
+var PBR = [{ex:'Pull-Ups',k:'pu',d:'15+'},{ex:'Push-Ups',k:'push',d:'30+'},{ex:'Chair Dips',k:'dips',d:'-'},{ex:'Muscle-Ups',k:'mu',d:'-'},{ex:'Pistol Squats each',k:'ps',d:'-'},{ex:'Dragon Squats each',k:'ds',d:'-'}];
+var PBH = [{ex:'FL One-Leg',k:'fl',d:'-'},{ex:'L-Sit',k:'ls',d:'-'},{ex:'Planche Lean',k:'plan',d:'-'},{ex:'Tuck Planche',k:'tp',d:'-'},{ex:'Hollow Body',k:'hb',d:'-'},{ex:'Wall Handstand',k:'hs',d:'-'}];
+var PBS = [{ex:'Best Pull-Up Set',k:'bpu',d:'-'},{ex:'Best Session Length',k:'sess',d:'-'},{ex:'Dragon Flag Reps',k:'bdf',d:'-'}];
+var VOL = [{day:'Mon',v:85,c:'var(--green)'},{day:'Tue',v:80,c:'var(--a2)'},{day:'Wed',v:75,c:'var(--a2)'},{day:'Thu',v:10,c:'var(--muted)'},{day:'Fri',v:90,c:'var(--acc)'},{day:'Sat',v:42,c:'var(--a3)'},{day:'Sun',v:85,c:'var(--a2)'}];
+
+// ════ STATE ════
+var selDay = DOW;
+var sp = JSON.parse(localStorage.getItem('cp4_sk') || '{}');
+var logs = JSON.parse(localStorage.getItem('cp4_lo') || '[]');
+var pbs = JSON.parse(localStorage.getItem('cp4_pb') || '{}');
+var achs = JSON.parse(localStorage.getItem('cp4_ac') || '{}');
+var xp = parseInt(localStorage.getItem('cp4_xp') || '0');
+var savedMeals = JSON.parse(localStorage.getItem('cp4_sm') || '[]');
+var protCur = 0, waterCur = 0;
+var timerInt = null, timerRun = false, timerVal = 60, timerMax = 60, restPre = 60;
+var swInt = null, swRun = false, swVal = 0;
+var setsDone = 0, setsTarget = 4;
+var wmExs = [], wmIdx = 0, wmTimerInt = null;
+var skFilter = 'all';
+var installPrompt = null;
+
+// ════ INIT ════
+window.onload = function() {
+  checkDailyReset();
+  buildWeek(); renderWorkout(selDay); buildDayPicker();
+  updateMacros(); buildWater(); buildFoodChips(); renderMeals(); renderSavedMeals();
+  renderSkFilters(); renderSkills();
+  renderPBs(); renderLog(); buildCal();
+  renderHome();
+  window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); installPrompt = e; });
+};
+
+function checkDailyReset() {
+  var td = new Date().toLocaleDateString('en-GB', {day:'2-digit',month:'short'});
+  var last = localStorage.getItem('cp4_day');
+  if (last !== td) { localStorage.setItem('cp4_day', td); protCur = 0; waterCur = 0; }
+  else { protCur = parseInt(localStorage.getItem('cp4_prot') || '0'); waterCur = parseInt(localStorage.getItem('cp4_water') || '0'); }
+}
+function today() { return new Date().toLocaleDateString('en-GB', {day:'2-digit',month:'short'}); }
+
+// ════ PAGES ════
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'home') renderHome();
+}
+
+// ════ HOME ════
+function renderHome() {
+  var d = buildDay(DOW);
+  document.getElementById('todayCard').innerHTML = '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.5rem;color:'+d.col+';letter-spacing:2px;">'+d.name.toUpperCase()+'</div><div style="font-size:12px;color:var(--muted);margin-bottom:5px;">'+d.blocks.map(function(b){return b.label;}).join(' and ')+'</div><div style="font-size:13px;">'+d.note+'</div>';
+  var str = calcStreak();
+  document.getElementById('qs1').textContent = str;
+  document.getElementById('qs2').textContent = logs.filter(function(l){return l.isW;}).length;
+  document.getElementById('qs3').textContent = Object.values(sp).filter(Boolean).length;
+  document.getElementById('qs4').textContent = xp;
+  document.getElementById('hStr').textContent = str;
+  updateXPDisplay();
+  var cv = parseInt(localStorage.getItem('cp4_ch1') || '0');
+  document.getElementById('homeChal').innerHTML = '<div class="ch-card"><div class="ch-title">THIS WEEK: 100 PULL-UPS</div><div style="font-size:13px;color:var(--muted);">Accumulate 100 pull-up reps across all sessions this week.</div><div class="ch-bar"><div class="ch-fill" id="chalFill" style="width:'+Math.min(100,cv)+'%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div style="font-family:\'DM Mono\',monospace;font-size:13px;color:var(--pink);" id="chalVal">'+cv+' / 100 reps</div><div style="display:flex;gap:5px;"><button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="addChal(10)">+10</button><button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="addChal(25)">+25</button><button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="resetChal()">Reset</button></div></div></div>';
+  document.getElementById('homeAchs').innerHTML = TIERED_ACHS.map(function(a) { return renderAchCard(a); }).join('');
+  document.getElementById('mmChips').innerHTML = MM.map(function(m) { return '<span class="m-chip" onmouseenter="hlMuscle(\''+m.id+'\',true)" onmouseleave="hlMuscle(\''+m.id+'\',false)">'+m.label+'</span>'; }).join('');
+  checkAchievements();
+}
+
+function renderAchCard(a) {
+  var val = a.get();
+  var curTier = -1;
+  a.tiers.forEach(function(t, i) { if (val >= t.t) curTier = i; });
+  var nextTier = curTier < a.tiers.length - 1 ? a.tiers[curTier + 1] : null;
+  var pct = nextTier ? Math.min(100, val / nextTier.t * 100) : 100;
+  var tierClass = curTier === 2 ? 't-gold' : curTier === 1 ? 't-silver' : curTier === 0 ? 't-bronze' : '';
+  var barCol = curTier === 2 ? '#ffd700' : curTier === 1 ? '#c0c0c0' : curTier === 0 ? '#cd7f32' : 'var(--border2)';
+  return '<div class="ach-card"><div class="ach-icon">'+a.icon+'</div><div class="ach-body"><div class="ach-name">'+a.name+(curTier >= 0 ? ' <span class="tier-badge '+tierClass+'">'+a.tiers[curTier].n+'</span>' : '')+'</div><div class="ach-desc">'+(nextTier ? 'Next: '+nextTier.d+' — '+val+'/'+nextTier.t : 'MAX TIER REACHED')+'</div><div class="ach-prog"><div class="ach-fill" style="width:'+pct+'%;background:'+barCol+'"></div></div></div></div>';
+}
+
+function checkAchievements() {
+  TIERED_ACHS.forEach(function(a) {
+    var val = a.get();
+    a.tiers.forEach(function(t, i) {
+      var key = a.id + '_' + i;
+      if (val >= t.t && !achs[key]) {
+        achs[key] = true;
+        localStorage.setItem('cp4_ac', JSON.stringify(achs));
+        if (t.xp > 0) addXP(t.xp);
+        showToast('Achievement: ' + a.name + ' ' + t.n + '! +' + t.xp + 'XP');
+      }
+    });
+  });
+}
+
+function addChal(n) {
+  var v = parseInt(localStorage.getItem('cp4_ch1') || '0') + n;
+  if (v >= 100 && parseInt(localStorage.getItem('cp4_ch1') || '0') < 100) { addXP(50); showToast('Challenge Complete! +50XP'); }
+  localStorage.setItem('cp4_ch1', v);
+  var el = document.getElementById('chalFill');
+  if (el) el.style.width = Math.min(100, v) + '%';
+  var ev = document.getElementById('chalVal');
+  if (ev) ev.textContent = v + ' / 100 reps';
+}
+function resetChal() {
+  localStorage.setItem('cp4_ch1', 0);
+  var el = document.getElementById('chalFill');
+  if (el) el.style.width = '0%';
+  var ev = document.getElementById('chalVal');
+  if (ev) ev.textContent = '0 / 100 reps';
+}
+
+function hlMuscle(id, on) {
+  var m = MM.find(function(x) { return x.id === id; });
+  if (!m) return;
+  var fill = on ? 'rgba(232,255,71,.5)' : '#1d1d2a';
+  m.f.concat(m.b).forEach(function(elId) { var el = document.getElementById(elId); if (el) el.style.fill = fill; });
+  document.querySelectorAll('.m-chip').forEach(function(c) { c.classList.toggle('hl', on && c.textContent === m.label); });
+}
+
+function calcLevel() {
+  var lvs = [0,100,250,500,900,1500,2500,4000,6000,10000];
+  var lv = 1;
+  for (var i = 1; i < lvs.length; i++) { if (xp >= lvs[i]) lv = i + 1; else break; }
+  var cur = xp - (lvs[lv-1] || 0);
+  var nxt = (lvs[lv] || 10000) - (lvs[lv-1] || 0);
+  return {lv:lv,cur:cur,nxt:nxt};
+}
+function updateXPDisplay() {
+  var r = calcLevel();
+  document.getElementById('lvBadge').textContent = r.lv;
+  document.getElementById('hLv').textContent = r.lv;
+  document.getElementById('xpFill').style.width = (r.cur / r.nxt * 100) + '%';
+  document.getElementById('xpLbl').textContent = xp + ' XP';
+  document.getElementById('xpNxt').textContent = (r.nxt - r.cur) + ' to next';
+}
+function addXP(n) { xp += n; localStorage.setItem('cp4_xp', xp); updateXPDisplay(); }
+
+// ════ PROGRAM ════
+function buildWeek() {
+  var html = '';
+  for (var i = 0; i < 7; i++) {
+    var d = buildDay(i);
+    var badgeLabel = d.badge === 'h' ? 'Home' : d.badge === 'c' ? 'Gym' : d.badge === 'b' ? 'Bike' : 'Rest';
+    html += '<div class="dc' + (i === selDay ? ' sel' : '') + (i === DOW ? ' tod' : '') + '" onclick="selectDay(' + i + ')">' + (i === DOW ? '<div class="tod-dot"></div>' : '') + '<div class="dc-name">' + d.short + '</div><div class="dc-type">' + d.name + '</div><div class="dc-badge b' + d.badge + '">' + badgeLabel + '</div></div>';
+  }
+  document.getElementById('weekGrid').innerHTML = html;
+}
+
+function selectDay(i) { selDay = i; buildWeek(); renderWorkout(i); }
+
+function renderWorkout(i) {
+  EX_REGISTRY = [];
+  var d = buildDay(i);
+  var TM = {s:'ts',st:'tst',h:'th'};
+  var TL = {s:'SKILL',st:'STR',h:'HYP'};
+  var html = '<div class="panel"><div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;"><div><div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.7rem;letter-spacing:2px;color:' + d.col + '">' + d.name.toUpperCase() + '</div></div><button class="btn" style="font-size:12px;padding:6px 12px;" onclick="selDay=' + i + ';startWM()">Start</button></div><div class="tip" style="margin-bottom:12px;"><div class="tip-i">💡</div><div class="tip-t">' + d.note + '</div></div>';
+  d.blocks.forEach(function(b) {
+    html += '<div style="margin-bottom:14px;"><div class="lbl">' + b.label + '</div>';
+    b.exs.forEach(function(e, idx) {
+      var tag = e.tag ? '<span class="stag ' + TM[e.tag] + '">' + TL[e.tag] + '</span>' : '';
+      var vt = getVisualType(e.n);
+      var emo = getVizEmoji(vt);
+      var reg = registerEx(e);
+      html += '<div class="ex-row" onclick="showExByIdx(' + reg + ')"><div class="ex-num">' + String(idx+1).padStart(2,'0') + '</div><div class="ex-viz">' + emo + '</div><div class="ex-info"><div class="ex-name">' + e.n + ' ' + tag + '</div><div class="ex-note">' + (e.note||'') + '</div></div><div class="ex-sets">' + e.s + '</div></div>';
+    });
+    html += '</div>';
+  });
+  html += '<div style="font-size:11px;color:var(--muted);margin-top:6px;">Tap any exercise to see animated how-to and form cues</div></div>';
+  document.getElementById('workoutDetail').innerHTML = html;
+}
+
+// ════ WORKOUT MODE ════
+function buildDayPicker() {
+  var html = '';
+  for (var i = 0; i < 7; i++) {
+    var d = buildDay(i);
+    html += '<button class="rp-btn' + (i === selDay ? ' active' : '') + '" onclick="selDay=' + i + ';buildDayPicker();renderWorkout(' + i + ')">' + d.short + '</button>';
+  }
+  document.getElementById('dayPicker').innerHTML = html;
+}
+
+function startWM() {
+  EX_REGISTRY = [];
+  var d = buildDay(selDay);
+  wmExs = [];
+  d.blocks.forEach(function(b) { b.exs.forEach(function(e) { wmExs.push({ex:e, block:b.label, regIdx:registerEx(e)}); }); });
+  wmIdx = 0;
+  document.getElementById('wmOverlay').classList.add('open');
+  renderWMEx();
+}
+
+function closeWM() { document.getElementById('wmOverlay').classList.remove('open'); if (wmTimerInt) clearInterval(wmTimerInt); }
+
+function renderWMEx() {
+  var item = wmExs[wmIdx];
+  if (!item) return;
+  var e = item.ex;
+  var pct = Math.round(wmIdx / wmExs.length * 100);
+  document.getElementById('wmFill').style.width = pct + '%';
+  document.getElementById('wmCtr').textContent = (wmIdx + 1) + '/' + wmExs.length;
+  var vt = getVisualType(e.n);
+  var svg = SVGS[vt] || SVGS.hold;
+  var sm = e.s.match(/^(\d+)x/i);
+  var nSets = sm ? parseInt(sm[1]) : 3;
+  var d = buildDay(selDay);
+  var dots = '';
+  for (var i = 0; i < nSets; i++) {
+    dots += '<div class="sdot" id="sd' + i + '" onclick="markSet(' + i + ',' + nSets + ')">'+String(i+1)+'</div>';
+  }
+  var html = '<div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">' + item.block + '</div>';
+  html += '<div class="wm-ex-n" style="color:' + d.col + '">' + e.n + '</div>';
+  html += '<div class="wm-ex-s">' + e.s + '</div>';
+  html += '<div class="wm-svg">' + svg + '</div>';
+  html += '<div class="wm-ex-note">' + (e.note || '') + '</div>';
+  html += '<div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Tap a dot when the set is done — rest starts automatically</div>';
+  html += '<div class="wm-dots">' + dots + '</div>';
+  html += '<div class="wm-rest" id="wmRest" style="display:none;"><div class="wm-rest-lbl">REST</div><div class="wm-rest-t" id="wmRestT">01:00</div><div class="wm-rest-bar"><div class="wm-rest-fill" id="wmRestF" style="width:100%"></div></div><button class="btn btng" style="margin-top:10px;font-size:12px;" onclick="wmSkipRest()">Skip</button></div>';
+  html += '<div style="font-size:12px;color:var(--muted);text-align:center;" id="wmHint">Complete all sets then tap Next</div>';
+  document.getElementById('wmBody').innerHTML = html;
+}
+
+var wmSetsDone = [];
+function markSet(i, total) {
+  if (!wmSetsDone) wmSetsDone = [];
+  var idx = wmSetsDone.indexOf(i);
+  if (idx === -1) { wmSetsDone.push(i); } else { wmSetsDone.splice(idx, 1); }
+  var el = document.getElementById('sd' + i);
+  if (el) el.classList.toggle('done', wmSetsDone.indexOf(i) !== -1);
+  if (wmSetsDone.indexOf(i) !== -1) startWMRest();
+  if (wmSetsDone.length >= total) {
+    var hint = document.getElementById('wmHint');
+    if (hint) { hint.textContent = 'All sets done! Tap Next'; hint.style.color = 'var(--acc)'; }
+  }
+}
+
+function startWMRest() {
+  var restEl = document.getElementById('wmRest');
+  if (!restEl) return;
+  restEl.style.display = 'block';
+  if (wmTimerInt) clearInterval(wmTimerInt);
+  var t = restPre, max = restPre;
+  wmTimerInt = setInterval(function() {
+    if (t <= 0) { clearInterval(wmTimerInt); var rt = document.getElementById('wmRestT'); if (rt) { rt.textContent = 'GO!'; rt.style.color = 'var(--acc)'; } showToast('Rest done — next set!'); return; }
+    var m = Math.floor(t/60), s = t%60;
+    var rt = document.getElementById('wmRestT');
+    if (rt) rt.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    var rf = document.getElementById('wmRestF');
+    if (rf) rf.style.width = (t/max*100) + '%';
+    t--;
+  }, 1000);
+}
+
+function wmSkipRest() { if (wmTimerInt) clearInterval(wmTimerInt); var r = document.getElementById('wmRest'); if (r) r.style.display = 'none'; }
+function wmNext() { wmSetsDone = []; if (wmIdx < wmExs.length - 1) { wmIdx++; renderWMEx(); } else { closeWM(); addLog(true); showToast('Workout done! +30 XP'); addXP(30); } }
+function wmPrev() { wmSetsDone = []; if (wmIdx > 0) { wmIdx--; renderWMEx(); } }
+
+// ════ TIMER ════
+function setRest(s) {
+  restPre = s; timerVal = s; timerMax = s; updateTDisp();
+  document.querySelectorAll('.rp-btn').forEach(function(b) { b.classList.remove('active'); });
+  event.target.classList.add('active');
+  if (timerRun) { clearInterval(timerInt); timerRun = false; document.getElementById('tBtn').textContent = 'START'; }
+}
+function timerToggle() {
+  if (timerRun) { clearInterval(timerInt); timerRun = false; document.getElementById('tBtn').textContent = 'RESUME'; }
+  else { timerRun = true; document.getElementById('tBtn').textContent = 'PAUSE'; timerInt = setInterval(function() { if (timerVal <= 0) { clearInterval(timerInt); timerRun = false; document.getElementById('tBtn').textContent = 'START'; showToast('Time!'); return; } timerVal--; updateTDisp(); }, 1000); }
+}
+function startRest() { timerVal = restPre; timerMax = restPre; updateTDisp(); if (!timerRun) timerToggle(); }
+function timerReset() { clearInterval(timerInt); timerRun = false; timerVal = restPre; timerMax = restPre; updateTDisp(); document.getElementById('tBtn').textContent = 'START'; }
+function updateTDisp() {
+  var m = Math.floor(timerVal/60), s = timerVal%60;
+  document.getElementById('timerDisp').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  document.getElementById('timerLbl').textContent = timerVal === timerMax ? 'READY' : timerVal === 0 ? 'GO!' : 'REST';
+  document.getElementById('tFill').style.width = (timerVal/timerMax*100) + '%';
+}
+function swToggle() {
+  if (swRun) { clearInterval(swInt); swRun = false; document.getElementById('swBtn').textContent = 'RESUME'; }
+  else { swRun = true; document.getElementById('swBtn').textContent = 'PAUSE'; swInt = setInterval(function() { swVal++; var m = Math.floor(swVal/60), s = swVal%60; document.getElementById('swDisp').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }, 1000); }
+}
+function swReset() { clearInterval(swInt); swRun = false; swVal = 0; document.getElementById('swDisp').textContent = '00:00'; document.getElementById('swBtn').textContent = 'START'; }
+var TGTS = [3,4,5,6,8]; var tIdx = 1;
+function cycleTarget() { tIdx = (tIdx + 1) % TGTS.length; setsTarget = TGTS[tIdx]; document.getElementById('tgtLbl').textContent = setsTarget; document.getElementById('setDisp').textContent = setsDone + '/' + setsTarget; }
+function incSet() { setsDone++; document.getElementById('setDisp').textContent = setsDone + '/' + setsTarget; }
+function resetSets() { setsDone = 0; document.getElementById('setDisp').textContent = '0/' + setsTarget; }
+
+// ════ NUTRITION ════
+function updateMacros() {
+  var w = parseInt(document.getElementById('weightInp').value) || 75;
+  var p = Math.round(w*2), c = Math.round(w*4.5), f = Math.round(w*.9), k = p*4+c*4+f*9;
+  document.getElementById('macroGrid').innerHTML = '<div class="psm" style="text-align:center;"><div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.9rem;color:var(--green)">'+p+'</div><div style="font-size:9px;color:var(--muted)">g PROTEIN</div></div><div class="psm" style="text-align:center;"><div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.9rem;color:var(--acc)">'+c+'</div><div style="font-size:9px;color:var(--muted)">g CARBS</div></div><div class="psm" style="text-align:center;"><div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.9rem;color:var(--a2)">'+f+'</div><div style="font-size:9px;color:var(--muted)">g FATS</div></div><div class="psm" style="text-align:center;background:rgba(232,255,71,.04);border-color:rgba(232,255,71,.18);"><div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.9rem;color:var(--acc)">'+k+'</div><div style="font-size:9px;color:var(--muted)">KCAL</div></div>';
+  document.querySelectorAll('#protGoal,#protGoal2').forEach(function(el) { el.textContent = p; });
+  updateProtDisp();
+}
+
+function buildFoodChips() {
+  document.getElementById('foodChips').innerHTML = FOOD.map(function(f) { return '<div class="fc" onclick="addProt('+f.p+')"><div class="fc-name">'+f.n+'</div><div class="fc-p">+'+f.p+'g</div></div>'; }).join('');
+}
+
+function addProt(g) {
+  protCur += g; localStorage.setItem('cp4_prot', protCur); updateProtDisp();
+  var goal = parseInt(document.getElementById('protGoal').textContent) || 150;
+  if (protCur >= goal) { var days = parseInt(localStorage.getItem('cp4_pd') || '0'); localStorage.setItem('cp4_pd', days + 1); showToast('Protein goal reached!'); }
+  else showToast('+' + g + 'g protein');
+}
+function addCustomProt() { var v = parseInt(document.getElementById('customProt').value); if (v > 0) { addProt(v); document.getElementById('customProt').value = ''; } }
+function resetProt() { protCur = 0; localStorage.setItem('cp4_prot', 0); updateProtDisp(); showToast('Protein reset'); }
+function updateProtDisp() {
+  var goal = parseInt(document.getElementById('protGoal').textContent) || 150;
+  var pct = Math.min(100, protCur / goal * 100);
+  document.getElementById('protCur').textContent = protCur;
+  document.getElementById('protBar').style.width = pct + '%';
+  document.getElementById('protBar').style.background = pct >= 100 ? 'var(--acc)' : pct >= 70 ? 'var(--green)' : 'var(--a2)';
+}
+
+function saveMeal() {
+  var name = document.getElementById('mealSaveName').value.trim();
+  var prot = parseInt(document.getElementById('mealSaveProt').value) || 0;
+  if (!name || !prot) { showToast('Enter a name and protein amount'); return; }
+  savedMeals.push({name:name, prot:prot, id:Date.now()});
+  localStorage.setItem('cp4_sm', JSON.stringify(savedMeals));
+  document.getElementById('mealSaveName').value = '';
+  document.getElementById('mealSaveProt').value = '';
+  renderSavedMeals();
+  showToast('Saved ' + name);
+}
+function deleteSavedMeal(id) { savedMeals = savedMeals.filter(function(m) { return m.id !== id; }); localStorage.setItem('cp4_sm', JSON.stringify(savedMeals)); renderSavedMeals(); }
+function renderSavedMeals() {
+  var el = document.getElementById('savedMealsList');
+  if (!savedMeals.length) { el.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px 0;">No saved meals yet. Create one below.</div>'; return; }
+  el.innerHTML = savedMeals.map(function(m) { return '<div class="saved-meal"><div class="sm-name">'+m.name+'</div><div class="sm-p">'+m.prot+'g</div><button class="btn btnb" style="font-size:11px;padding:4px 10px;" onclick="addProt('+m.prot+')">Add</button><button class="log-del" onclick="deleteSavedMeal('+m.id+')">x</button></div>'; }).join('');
+}
+
+function buildWater() {
+  var g = document.getElementById('dropsGrid');
+  g.innerHTML = '';
+  for (var i = 0; i < 16; i++) {
+    var d = document.createElement('div');
+    d.className = 'drop' + (i < waterCur ? ' filled' : '');
+    d.textContent = '💧';
+    d.onclick = (function(el) { return function() { el.classList.toggle('filled'); waterCur = document.querySelectorAll('#dropsGrid .drop.filled').length; localStorage.setItem('cp4_water', waterCur); updateWaterDisp(); }; })(d);
+    g.appendChild(d);
+  }
+  updateWaterDisp();
+}
+function updateWaterDisp() {
+  var ml = waterCur * 250;
+  var pct = Math.min(100, waterCur / 16 * 100);
+  document.getElementById('waterLbl').textContent = waterCur + '/16 (' + ml + 'ml)';
+  document.getElementById('waterBar').style.width = pct + '%';
+  document.getElementById('waterBar').style.background = pct >= 75 ? 'var(--green)' : pct >= 50 ? 'var(--acc)' : 'var(--a2)';
+}
+
+function renderMeals() {
+  document.getElementById('mealPlan').innerHTML = MEALS_PLAN.map(function(m) { return '<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:8px;display:flex;gap:10px;"><div style="font-size:1.3rem;">'+m.i+'</div><div style="flex:1;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="font-size:13px;">'+m.title+'</strong><span style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted);">'+m.t+'</span></div><div style="font-size:12px;color:var(--muted);margin-top:2px;">'+m.desc+'</div><div style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--green);margin-top:4px;">'+m.mac+'</div></div></div>'; }).join('');
+}
+
+// ════ SKILLS ════
+var DMAP = {b:'db',i:'di',a:'da',e:'de'};
+var DLBL = {b:'Beginner',i:'Intermediate',a:'Advanced',e:'Elite'};
+var SCATS = ['all','push','pull','core','balance','legs'];
+
+function renderSkFilters() {
+  document.getElementById('skFilters').innerHTML = SCATS.map(function(c) { return '<button class="rp-btn' + (c === skFilter ? ' active' : '') + '" onclick="filterSk(\'' + c + '\',this)">' + c.charAt(0).toUpperCase() + c.slice(1) + '</button>'; }).join('');
+}
+function filterSk(c, btn) {
+  skFilter = c;
+  document.querySelectorAll('#skFilters .rp-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderSkills();
+}
+function renderSkills() {
+  var list = skFilter === 'all' ? SKILLS : SKILLS.filter(function(s) { return s.cat === skFilter; });
+  document.getElementById('skGrid').innerHTML = list.map(function(s) {
+    var done = s.steps.filter(function(_, i) { return sp[s.id + '_' + i]; }).length;
+    var pct = Math.round(done / s.steps.length * 100);
+    var steps = s.steps.map(function(st, i) {
+      var dn = sp[s.id + '_' + i] || false;
+      return '<div class="sk-step" onclick="event.stopPropagation();toggleStep(\'' + s.id + '\',' + i + ')"><div class="chk' + (dn ? ' done' : '') + '">' + (dn ? 'V' : '') + '</div><span class="sk-txt' + (dn ? ' done' : '') + '">' + st.t + '<span class="d-chip ' + DMAP[st.d] + '">' + DLBL[st.d] + '</span></span></div>';
+    }).join('');
+    return '<div class="sk-card" onclick="openSkModal(\'' + s.id + '\')"><div class="sk-head"><div><div class="sk-n">' + s.e + ' ' + s.name + '</div><div class="sk-sub">' + s.cur + '</div></div><div class="sk-pct" style="color:' + s.col + '">' + pct + '%</div></div><div class="sk-bar"><div class="sk-fill" style="width:' + pct + '%;background:' + s.col + '"></div></div><div>' + steps + '</div></div>';
+  }).join('');
+}
+function toggleStep(sid, i) {
+  sp[sid + '_' + i] = !sp[sid + '_' + i];
+  localStorage.setItem('cp4_sk', JSON.stringify(sp));
+  if (sp[sid + '_' + i]) { var s = SKILLS.find(function(x) { return x.id === sid; }); if (s) addXP(s.xp || 10); showToast('+' + (SKILLS.find(function(x){return x.id===sid;})?.xp||10) + ' XP'); }
+  renderSkills();
+  document.getElementById('qs3').textContent = Object.values(sp).filter(Boolean).length;
+}
+function openSkModal(sid) {
+  var s = SKILLS.find(function(x) { return x.id === sid; });
+  if (!s) return;
+  var done = s.steps.filter(function(_, i) { return sp[s.id + '_' + i]; }).length;
+  var html = '<h3 style="color:' + s.col + '">' + s.e + ' ' + s.name + '</h3>';
+  html += '<div style="font-size:12px;color:var(--muted);margin-bottom:10px;">' + s.cur + '</div>';
+  html += '<div class="tip" style="margin-bottom:10px;"><div class="tip-i">📖</div><div class="tip-t">' + s.desc + '</div></div>';
+  html += '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;"><strong style="color:var(--text)">Prerequisites:</strong> ' + s.prereq + '</div>';
+  html += '<div style="font-size:12px;color:var(--purple);margin-bottom:12px;">Each step: +' + s.xp + ' XP</div>';
+  html += '<div class="lbl">Steps ' + done + ' of ' + s.steps.length + '</div>';
+  s.steps.forEach(function(st, i) {
+    var dn = sp[s.id + '_' + i] || false;
+    html += '<div class="sk-step" onclick="toggleStep(\'' + s.id + '\',' + i + ');openSkModal(\'' + sid + '\')"><div class="chk' + (dn ? ' done' : '') + '">' + (dn ? 'V' : '') + '</div><span class="sk-txt' + (dn ? ' done' : '') + '">' + st.t + '<span class="d-chip ' + DMAP[st.d] + '">' + DLBL[st.d] + '</span></span></div>';
+  });
+  document.getElementById('skModalBody').innerHTML = html;
+  document.getElementById('skModal').classList.add('open');
+}
+
+// ════ PRs ════
+function renderPBs() {
+  renderPBT('pbReps', PBR); renderPBT('pbHolds', PBH); renderPBT('pbSets', PBS);
+  var mx = Math.max.apply(null, VOL.map(function(v) { return v.v; }));
+  document.getElementById('volBars').innerHTML = VOL.map(function(v) { return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted);min-width:26px;">' + v.day + '</div><div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:' + (v.v/mx*100) + '%;background:' + v.c + ';border-radius:3px;"></div></div><div style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted);min-width:28px;">' + v.v + '%</div></div>'; }).join('');
+}
+function renderPBT(elId, items) {
+  document.getElementById(elId).innerHTML = items.map(function(p) { return '<div class="pb-row"><div class="pb-ex">' + p.ex + '</div><div class="pb-val" onclick="editPB(\'' + p.k + '\',\'' + p.ex + '\')">' + (pbs[p.k] || p.d) + '</div></div>'; }).join('');
+}
+function editPB(k, ex) {
+  var v = prompt('Update: ' + ex, pbs[k] || '');
+  if (v !== null && v.trim()) { pbs[k] = v.trim(); localStorage.setItem('cp4_pb', JSON.stringify(pbs)); renderPBs(); addXP(5); showToast('PR updated! +5XP'); }
+}
+
+// ════ LOG ════
+function addLog(fromWM) {
+  var type, text, isW;
+  if (fromWM === true) {
+    type = 'Strength';
+    text = 'Completed ' + buildDay(selDay).name + ' workout';
+    isW = true;
+  } else {
+    type = document.getElementById('logType').value;
+    text = document.getElementById('logText').value.trim();
+    isW = type !== 'Note' && type !== 'Recovery';
+    if (!text) return;
+  }
+  logs.unshift({type:type, text:text, date:today(), ts:Date.now(), isW:isW});
+  localStorage.setItem('cp4_lo', JSON.stringify(logs));
+  if (!fromWM) document.getElementById('logText').value = '';
+  if (isW && !fromWM) { addXP(30); showToast('Logged! +30 XP'); }
+  renderLog(); buildCal(); checkAchievements();
+}
+function deleteLog(i) { if (!confirm('Delete this entry?')) return; logs.splice(i, 1); localStorage.setItem('cp4_lo', JSON.stringify(logs)); renderLog(); buildCal(); }
+function renderLog() {
+  var wc = logs.filter(function(l) { return l.isW; }).length;
+  document.getElementById('sessCnt').textContent = wc;
+  document.getElementById('strDisp').textContent = calcStreak();
+  document.getElementById('xpLogDisp').textContent = xp;
+  var el = document.getElementById('logEntries');
+  var empty = document.getElementById('emptyLog');
+  if (!logs.length) { el.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  el.innerHTML = logs.slice(0, 40).map(function(l, i) { return '<div class="log-entry"><div style="flex:1;font-size:13px;">' + l.type + ' — ' + l.text + '</div><div style="display:flex;align-items:center;gap:5px;flex-shrink:0;"><span style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted)">' + l.date + '</span><button class="log-del" onclick="deleteLog(' + i + ')">x</button></div></div>'; }).join('');
+}
+function buildCal() {
+  var wk = new Set(logs.filter(function(l) { return l.isW; }).map(function(l) { return l.date; }));
+  var cells = [];
+  var now = new Date();
+  for (var i = 27; i >= 0; i--) {
+    var d = new Date(now);
+    d.setDate(d.getDate() - i);
+    var ds = d.toLocaleDateString('en-GB', {day:'2-digit',month:'short'});
+    cells.push('<div class="cday' + (wk.has(ds) ? ' wk' : '') + (i === 0 ? ' tday' : '') + '" title="' + ds + '">' + d.getDate() + '</div>');
+  }
+  document.getElementById('calGrid').innerHTML = cells.join('');
+}
+function calcStreak() {
+  var wk = new Set(logs.filter(function(l) { return l.isW; }).map(function(l) { return l.date; }));
+  var s = 0, n = new Date();
+  while (s < 365) {
+    var d = new Date(n);
+    d.setDate(d.getDate() - s);
+    if (wk.has(d.toLocaleDateString('en-GB', {day:'2-digit',month:'short'}))) s++;
+    else break;
+  }
+  return s;
+}
+
+// ════ INSTALL ════
+function triggerInstall() {
+  if (installPrompt) { installPrompt.prompt(); installPrompt.userChoice.then(function(r) { if (r.outcome === 'accepted') showToast('CALIPRO installed!'); installPrompt = null; }); }
+  else if (window.matchMedia('(display-mode: standalone)').matches) { showToast('Already installed!'); }
+  else { showToast('Open in Chrome on Android for install prompt'); }
+}
+
+// ════ TOAST ════
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2500);
+}
+</script>
+</body>
+</html>
