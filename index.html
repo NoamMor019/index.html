@@ -230,6 +230,43 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margi
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--card2);border:1px solid var(--acc);color:var(--acc);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;z-index:1000;opacity:0;transition:all .28s;pointer-events:none;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+/* COMPLETION MODAL */
+.comp-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:700;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);}
+.comp-modal.open{display:flex;}
+.comp-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:28px;max-width:400px;width:100%;text-align:center;}
+.comp-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--acc);margin-bottom:4px;}
+.stars-row{display:flex;justify-content:center;gap:10px;margin:16px 0;}
+.star{font-size:2rem;cursor:pointer;transition:transform .15s;filter:grayscale(1);opacity:.4;}
+.star:hover,.star.lit{filter:none;opacity:1;transform:scale(1.2);}
+/* WEIGHT LOG */
+.wl-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);}
+.wl-row:last-child{border-bottom:none;}
+.wl-name{flex:1;font-size:13px;font-weight:600;}
+.wl-val{font-family:'DM Mono',monospace;font-size:13px;color:var(--green);font-weight:700;min-width:50px;text-align:right;}
+.wl-trend{font-size:11px;min-width:22px;text-align:center;}
+.wl-inp{background:var(--sf);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:6px;font-family:'DM Mono',monospace;font-size:13px;width:68px;text-align:center;}
+.wl-inp:focus{outline:none;border-color:var(--acc);}
+/* MINI TRACKER HOME */
+.mini-track{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.mt-label{font-size:12px;font-weight:600;min-width:58px;}
+.mt-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.mt-fill{height:100%;border-radius:3px;transition:width .4s;}
+.mt-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);min-width:38px;text-align:right;}
+/* LOG TYPE BADGES */
+.log-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:5px;margin-right:4px;flex-shrink:0;}
+.lb-s{background:rgba(232,255,71,.12);color:var(--acc);}
+.lb-c{background:rgba(71,184,255,.12);color:var(--a2);}
+.lb-cy{background:rgba(255,107,71,.12);color:var(--a3);}
+.lb-sk{background:rgba(63,255,160,.1);color:var(--green);}
+.lb-pr{background:rgba(255,71,184,.1);color:var(--pink);}
+.lb-kl{background:rgba(196,127,255,.1);color:var(--purple);}
+.lb-n{background:rgba(106,106,130,.1);color:var(--muted);}
+/* BODYWEIGHT TRACKER */
+.bw-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);}
+.bw-row:last-child{border:none;}
+.bw-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);min-width:58px;}
+.bw-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--a2);font-weight:700;flex:1;}
+.bw-diff{font-size:11px;min-width:38px;text-align:right;}
 </style>
 </head>
 <body>
@@ -282,6 +319,8 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margi
     <div class="psm" style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--a2);" id="qs3">0</div><div style="font-size:10px;color:var(--muted);">Skills</div></div>
     <div class="psm" style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--purple);" id="qs4">0</div><div style="font-size:10px;color:var(--muted);">Total XP</div></div>
   </div>
+  <!-- QUICK DAILY TRACKERS -->
+  <div id="homeTrackers"></div>
   <div class="lbl">Weekly Challenge</div>
   <div id="homeChal"></div>
   <div class="lbl">Achievements</div>
@@ -346,10 +385,12 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margi
     <div class="big-h">WEEKLY<br><span class="y">PROGRAM</span></div>
     <p class="sub">Exercises refresh each week from curated pools. Tap any exercise to see how to do it.</p>
     <div class="pill-row">
-      <div class="pill"><div class="dot" style="background:var(--a2)"></div>Sun/Tue/Wed Climb</div>
+      <div class="pill"><div class="dot" style="background:var(--green)"></div>Mon Pull Day</div>
+      <div class="pill"><div class="dot" style="background:var(--a2)"></div>Tue / Sun Climbing</div>
+      <div class="pill"><div class="dot" style="background:var(--a2)"></div>Wed Climb + Push</div>
+      <div class="pill"><div class="dot" style="background:var(--muted)"></div>Thu Rest</div>
+      <div class="pill"><div class="dot" style="background:var(--acc)"></div>Fri Base Day</div>
       <div class="pill"><div class="dot" style="background:var(--a3)"></div>Sat Bike</div>
-      <div class="pill"><div class="dot" style="background:var(--acc)"></div>Mon/Fri Home</div>
-      <div class="pill"><div class="dot" style="background:var(--green)"></div>Tue/Thu/Sat Stretch</div>
     </div>
   </div>
   <div class="week-grid" id="weekGrid"></div>
@@ -525,6 +566,37 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margi
   <div class="panel" style="margin-bottom:12px;"><div class="lbl">Max Reps</div><div id="pbReps"></div></div>
   <div class="panel" style="margin-bottom:12px;"><div class="lbl">Hold Times (sec)</div><div id="pbHolds"></div></div>
   <div class="panel" style="margin-bottom:12px;"><div class="lbl">Volume / Other</div><div id="pbSets"></div></div>
+
+  <!-- WEIGHTED EXERCISE LOG -->
+  <div class="panel" style="margin-bottom:12px;">
+    <div class="lbl">Weighted Exercise Log — Friday</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Log the weight you used today. App tracks progression session to session.</div>
+    <div id="weightLogList"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <select class="inp" id="wlExSelect" style="flex:2;min-width:150px;">
+        <option>Weighted Pull-Ups</option>
+        <option>Weighted Dips</option>
+        <option>Weighted Push-Ups</option>
+        <option>Bicep Curls</option>
+        <option>French Press</option>
+      </select>
+      <input class="inp" id="wlWeight" type="number" placeholder="kg" style="flex:0 0 68px;">
+      <input class="inp" id="wlReps" type="number" placeholder="reps" style="flex:0 0 68px;">
+      <button class="btn" onclick="logWeight()">Log</button>
+    </div>
+  </div>
+
+  <!-- BODYWEIGHT TRACKER -->
+  <div class="panel" style="margin-bottom:12px;">
+    <div class="lbl">Body Weight</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Track your body weight to monitor how it interacts with strength gains.</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <input class="inp" id="bwInput" type="number" step="0.1" placeholder="kg today" style="flex:1;min-width:100px;">
+      <button class="btn" onclick="logBW()">Log</button>
+    </div>
+    <div id="bwList"></div>
+  </div>
+
   <div class="panel"><div class="lbl">Weekly Load</div><div id="volBars"></div></div>
 </div>
 
@@ -620,6 +692,24 @@ h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;margi
 
 <div class="toast" id="toast"></div>
 
+<!-- WORKOUT COMPLETION MODAL -->
+<div class="comp-modal" id="compModal">
+  <div class="comp-box">
+    <div style="font-size:2.5rem;margin-bottom:8px;">🏆</div>
+    <div class="comp-title">SESSION DONE!</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">How did it feel?</div>
+    <div class="stars-row" id="starsRow">
+      <span class="star" data-v="1" onclick="rateStar(1)">⭐</span>
+      <span class="star" data-v="2" onclick="rateStar(2)">⭐</span>
+      <span class="star" data-v="3" onclick="rateStar(3)">⭐</span>
+      <span class="star" data-v="4" onclick="rateStar(4)">⭐</span>
+      <span class="star" data-v="5" onclick="rateStar(5)">⭐</span>
+    </div>
+    <textarea id="compNotes" class="inp" rows="3" style="margin-bottom:14px;resize:none;" placeholder="Session notes... weight used, how exercises felt, anything to remember next time"></textarea>
+    <button class="btn" style="width:100%;font-size:14px;" onclick="saveCompletion()">SAVE + LOG SESSION</button>
+  </div>
+</div>
+
 <script>
 // ════ SVG ANIMATIONS ════
 var SVGS = {
@@ -636,6 +726,8 @@ var SVGS = {
   row:'<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><style>@keyframes rw{0%{transform:translateX(0)}100%{transform:translateX(12px)}}.rw{animation:rw 1.4s ease-in-out infinite alternate}</style><line x1="10" y1="70" x2="130" y2="70" stroke="#32324a" stroke-width="2" stroke-dasharray="6,4"/><line x1="20" y1="50" x2="20" y2="72" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><g class="rw"><circle cx="100" cy="35" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="100" y1="44" x2="70" y2="52" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="52" x2="22" y2="52" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="80" y1="48" x2="75" y2="30" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="48" x2="55" y2="30" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="52" x2="65" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="52" x2="75" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
   hold:'<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes ho{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}.ho{animation:ho 2s ease-in-out infinite}</style><g class="ho"><circle cx="50" cy="25" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="50" y1="34" x2="50" y2="72" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="48" x2="32" y2="60" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="48" x2="68" y2="60" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="72" x2="40" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="72" x2="60" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="40" y1="105" x2="38" y2="128" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="105" x2="62" y2="128" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/></g></svg>',
   stretch:'<svg viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg"><style>@keyframes st{0%{transform:rotate(0deg)}100%{transform:rotate(20deg)}}.st{animation:st 2.5s ease-in-out infinite alternate;transform-origin:55px 50px}</style><g class="st"><circle cx="55" cy="22" r="9" fill="none" stroke="#3fffa0" stroke-width="2"/><line x1="55" y1="31" x2="55" y2="65" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="42" x2="30" y2="58" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="42" x2="80" y2="30" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="65" x2="42" y2="98" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="55" y1="65" x2="68" y2="98" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="42" y1="98" x2="40" y2="120" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/><line x1="68" y1="98" x2="70" y2="120" stroke="#3fffa0" stroke-width="2" stroke-linecap="round"/></g></svg>',
+  curl:'<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes cu{0%{transform:rotate(0deg)}100%{transform:rotate(-60deg)}}.cu{animation:cu 1.4s ease-in-out infinite alternate;transform-origin:50px 70px}</style><line x1="10" y1="130" x2="90" y2="130" stroke="#32324a" stroke-width="2"/><circle cx="50" cy="30" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="50" y1="39" x2="50" y2="72" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="52" x2="34" y2="44" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><g class="cu"><line x1="50" y1="72" x2="50" y2="95" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="95" x2="38" y2="120" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="95" x2="62" y2="120" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="72" x2="72" y2="80" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><circle cx="80" cy="82" r="4" fill="#e8ff47" opacity=".5"/></g></svg>',
+  frenchpress:'<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><style>@keyframes fp{0%{transform:rotate(-30deg)}100%{transform:rotate(20deg)}}.fp{animation:fp 1.6s ease-in-out infinite alternate;transform-origin:55px 55px}</style><line x1="10" y1="130" x2="90" y2="130" stroke="#32324a" stroke-width="2"/><circle cx="50" cy="28" r="9" fill="none" stroke="#e8ff47" stroke-width="2"/><line x1="50" y1="37" x2="50" y2="70" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="50" x2="34" y2="44" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="70" x2="40" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="70" x2="60" y2="105" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="40" y1="105" x2="38" y2="128" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="60" y1="105" x2="62" y2="128" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><g class="fp"><line x1="50" y1="50" x2="68" y2="48" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><line x1="68" y1="48" x2="72" y2="35" stroke="#e8ff47" stroke-width="2" stroke-linecap="round"/><circle cx="76" cy="30" r="4" fill="#e8ff47" opacity=".5"/></g></svg>',
   ride:'<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg"><style>@keyframes rd{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.rdw{animation:rd 1.2s linear infinite;transform-origin:38px 88px}.rdw2{animation:rd 1.2s linear infinite;transform-origin:102px 88px}</style><circle class="rdw" cx="38" cy="88" r="22" fill="none" stroke="#32324a" stroke-width="3"/><circle cx="38" cy="88" r="3" fill="#e8ff47"/><circle class="rdw2" cx="102" cy="88" r="22" fill="none" stroke="#32324a" stroke-width="3"/><circle cx="102" cy="88" r="3" fill="#e8ff47"/><line x1="38" y1="88" x2="70" y2="72" stroke="#e8ff47" stroke-width="2"/><line x1="70" y1="72" x2="102" y2="88" stroke="#e8ff47" stroke-width="2"/><line x1="70" y1="72" x2="72" y2="52" stroke="#e8ff47" stroke-width="2"/><line x1="60" y1="52" x2="84" y2="52" stroke="#e8ff47" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="38" r="9" fill="none" stroke="#a3ff47" stroke-width="2"/><line x1="92" y1="47" x2="80" y2="55" stroke="#a3ff47" stroke-width="2"/><line x1="80" y1="55" x2="72" y2="52" stroke="#a3ff47" stroke-width="2"/><line x1="80" y1="50" x2="70" y2="40" stroke="#a3ff47" stroke-width="2"/></svg>'
 };
 
@@ -651,6 +743,8 @@ var EX_INFO = {
   squat:{muscles:['Quads','Glutes','Hamstrings','Core'],cues:['Keep foot of working leg flat on the floor','Knee tracks over toes without caving inward','Go as deep as mobility allows, aiming for full depth','Control descent then drive through heel to stand']},
   muscleup:{muscles:['Lats','Chest','Triceps','Core'],cues:['Use a false grip where palm goes over the bar','Pull explosively then drive elbows up and back','At bar level push forward and press up into dip','Smooth out the transition to avoid the chicken wing']},
   row:{muscles:['Lats','Biceps','Rear Delts','Core'],cues:['Body stays straight and rigid with no sagging hips','Pull chest to the bar or surface','Squeeze shoulder blades together at top of movement','Lower slowly under full control for maximum benefit']},
+  curl:{muscles:['Biceps','Forearms','Brachialis'],cues:['Start with arms fully extended at bottom','Curl only at the elbow — no body swing','Squeeze bicep hard at the top for one second','Lower slowly over 2 to 3 seconds']},
+  frenchpress:{muscles:['Triceps','Shoulders'],cues:['Keep elbows pointing straight forward — do not flare','Lower bar to forehead level, slow and controlled','Extend fully at the top to lockout','Elbows stay fixed — only forearms move']},
   hold:{muscles:['Core','Full Body Tension'],cues:['Maintain full body tension throughout the entire hold','Breathe steadily and never hold your breath','Keep the position until form starts to break','Quality over duration every single time']},
   stretch:{muscles:['Hip Flexors','Hamstrings','Shoulders','Wrists'],cues:['Move slowly into the stretch, never bounce','Breathe deeply into the restriction and let it release','Hold each position for 45 to 90 seconds minimum','Discomfort means progress, pain means stop immediately']},
   ride:{muscles:['Quads','Glutes','Calves','Cardiovascular'],cues:['Keep a smooth and round pedal stroke throughout','Zone 2 means you can hold a full conversation','Slight forward lean with elbows soft and relaxed','Increase resistance gradually as fitness improves']}
@@ -658,6 +752,8 @@ var EX_INFO = {
 
 function getVisualType(name) {
   var n = name.toLowerCase();
+  if (/curl|bicep/.test(n)) return 'curl';
+  if (/french press|skull crush|tricep ext/.test(n)) return 'frenchpress';
   if (/pull.?up|pullup/.test(n)) return 'pullup';
   if (/push.?up|pushup|pseudo/.test(n)) return 'pushup';
   if (/dip/.test(n)) return 'dip';
@@ -675,7 +771,7 @@ function getVisualType(name) {
 }
 
 function getVizEmoji(type) {
-  var m = {pullup:'⬆️',pushup:'💪',dip:'↕️',planche:'🤸',frontlever:'🔄',lsit:'💺',dragonflag:'🐉',handstand:'🤚',squat:'🦵',muscleup:'🆙',row:'🏋️',hold:'⏱',stretch:'🧘',ride:'🚴'};
+  var m = {pullup:'⬆️',pushup:'💪',dip:'↕️',planche:'🤸',frontlever:'🔄',lsit:'💺',dragonflag:'🐉',handstand:'🤚',squat:'🦵',muscleup:'🆙',row:'🏋️',hold:'⏱',stretch:'🧘',ride:'🚴',curl:'💪',frenchpress:'🏋️'};
   return m[type] || '💪';
 }
 
@@ -796,74 +892,137 @@ var POOLS = {
 };
 
 function buildDay(i) {
-  var s = WSEED * 7 + i;
+  // REST: 3–5 min between sets standard. Up to 8 min for max skill work. Never less than 3.
   var days = [
-    {name:'Monday',short:'MON',badge:'h',col:'var(--green)',note:'Pull-up bar, parallettes, and chairs. Front lever, muscle-up, and dragon flag day.',
+    // ── MONDAY: PULL DAY ──────────────────────────────────────────────
+    {name:'Monday', short:'MON', badge:'h', col:'var(--green)',
+     note:'Pull Day. Rest 3–5 min between all sets — up to 8 min after max-effort skill holds. Start with a full joint warm-up.',
      blocks:[
-      {label:'Skill Pull Work (15 min)',exs:pickRandom(POOLS.skill_pull,3,s*10)},
-      {label:'Pull-Up Volume (15 min)',exs:pickRandom(POOLS.pull,3,s*10+3)},
-      {label:'Core (15 min)',exs:pickRandom(POOLS.core,3,s*10+6)},
-      {label:'Cool Down',exs:pickRandom(POOLS.mobility,2,s*10+9)},
-     ]},
-    {name:'Tuesday',short:'TUE',badge:'c',col:'var(--a2)',note:'Planche block before climbing for 20 minutes max. Push antagonist work after.',
-     blocks:[
-      {label:'Pre-Climb Planche (20 min)',exs:pickRandom(POOLS.skill_push,3,s*10)},
-      {label:'Climbing Session (35 min)',exs:[
-        {n:'Warm-Up Routes',s:'10 min',note:'2 to 3 grades below max. Footwork focus.',tag:null},
-        {n:'Project Climbs',s:'Main session',note:'Work your hard problems and routes.',tag:null},
-        {n:'Volume Laps',s:'Last 10 min',note:'Easier routes for endurance pump.',tag:null},
+      {label:'Joint Warm-Up',exs:[
+        {n:'Joint Warm-Up — Wrists, Elbows, Shoulders',s:'5 min',note:'Full range circles at every joint. Non-negotiable before any skill work.',tag:null},
       ]},
-      {label:'Post-Climb Stretch (10 min)',exs:pickRandom(POOLS.mobility,2,s*10+40)},
-     ]},
-    {name:'Wednesday',short:'WED',badge:'c',col:'var(--a2)',note:'Climbing first then lower body. Legs do not affect climbing performance at all.',
-     blocks:[
-      {label:'Climbing Session (35 min)',exs:[
-        {n:'Warm-Up + Hangboard',s:'10 min',note:'Half-crimp and open-hand. Not maximum effort.',tag:null},
-        {n:'Volume Focus Climbing',s:'25 min',note:'Quantity over intensity today.',tag:null},
+      {label:'Front Lever Skill — 4 Sets (long rest)',exs:[
+        {n:'Front Lever Hold (hardest clean variation)',s:'4 x 2–10s',note:'Use your hardest variation where you can hold at least 2s cleanly. When you hit 10s consistently — upgrade the progression next session.',tag:'s'},
+        {n:'Front Lever Pull-Ups',s:'4 x up to 8',note:'Start from FL position, pull to inverted hang. Slow 3s negative on the way down. When 8 reps feels easy, upgrade the FL variation.',tag:'s'},
+        {n:'Front Lever Raises (Negative)',s:'4 x up to 8',note:'From dead hang, raise to FL position and hold 1s at top. Controlled descent. Upgrade variation when you reach 8 clean reps.',tag:'s'},
       ]},
-      {label:'Lower Body (20 min)',exs:pickRandom(POOLS.legs,4,s*10)},
-      {label:'Mobility',exs:pickRandom(POOLS.mobility,2,s*10+50)},
-     ]},
-    {name:'Thursday',short:'THU',badge:'r',col:'var(--muted)',note:'Full recovery day. Muscles grow during rest, not during training. Do not skip this.',
-     blocks:[
-      {label:'Optional Light Movement',exs:[
-        {n:'Walk or Easy Hike',s:'20 min optional',note:'Stay active without taxing your nervous system.',tag:null},
-        {n:'Hip Flexor Stretch',s:'2x60s each',note:'Critical for front lever and L-sit.',tag:null},
-        {n:'Pigeon Pose',s:'2x90s each',note:'Hip mobility for squats and kicks.',tag:null},
-        {n:'Shoulder Dislocates',s:'3x10',note:'Band or stick. Planche shoulder health.',tag:null},
-        {n:'Thoracic Spine Rotation',s:'2x10 each',note:'Improves overhang posture for climbing.',tag:null},
+      {label:'Volume Pull — 3 Sets',exs:[
+        {n:'Pull-Ups (bodyweight)',s:'3 x max (stop 2 before failure)',note:'No extra weight. Focus on quality and full range of motion. Stop 2 reps before failure to preserve joint health.',tag:'h'},
       ]},
      ]},
-    {name:'Friday',short:'FRI',badge:'h',col:'var(--acc)',note:'Pull-up bar, parallettes, and chairs at home. Hypertrophy focus with skill maintenance.',
+
+    // ── TUESDAY: CLIMBING ─────────────────────────────────────────────
+    {name:'Tuesday', short:'TUE', badge:'c', col:'var(--a2)',
+     note:'Climbing Day. Full session — technique, projects, volume. Always warm up fingers and wrists before getting on the wall.',
      blocks:[
-      {label:'Push (20 min)',exs:pickRandom(POOLS.push,3,s*10).concat(pickRandom(POOLS.skill_push,1,s*10+60))},
-      {label:'Pull (20 min)',exs:pickRandom(POOLS.pull,3,s*10+10).concat(pickRandom(POOLS.skill_pull,1,s*10+70))},
-      {label:'Core (15 min)',exs:pickRandom(POOLS.core,3,s*10+20)},
+      {label:'Joint Warm-Up',exs:[
+        {n:'Wrist and Finger Warm-Up',s:'5 min',note:'Circles, tendon glides, easy hang. Never skip this for climbing sessions.',tag:null},
+      ]},
+      {label:'Climbing Session',exs:[
+        {n:'Warm-Up Routes (2–3 grades below max)',s:'10–15 min',note:'Silent feet drill. Focus on footwork, not power. Prepare tendons slowly.',tag:null},
+        {n:'Project Climbs',s:'Main session',note:'Work your hardest problems and routes. Full rest between attempts.',tag:null},
+        {n:'Volume Laps',s:'Last 10–15 min',note:'Easier routes to build endurance without maxing out.',tag:null},
+      ]},
+      {label:'Post-Climb Antagonist Care',exs:[
+        {n:'Wrist Flexor and Extensor Stretch',s:'2 x 60s each',note:'Palms flat on floor, fingers back. Non-negotiable after every climbing session.',tag:null},
+        {n:'Finger Extension with Band',s:'2 x 20 reps',note:'Spread fingers against resistance. Antagonist work that prevents tendinopathy.',tag:null},
+      ]},
      ]},
-    {name:'Saturday',short:'SAT',badge:'b',col:'var(--a3)',note:'Zone 2 cycling. Active recovery and cardio base building. Keep it comfortable.',
+
+    // ── WEDNESDAY: CLIMBING + PUSH/PLANCHE ───────────────────────────
+    {name:'Wednesday', short:'WED', badge:'c', col:'var(--a2)',
+     note:'Climbing + Push/Planche combined. Climb first, then planche work. Full joint warm-up before everything.',
      blocks:[
-      {label:'Bike Session (45-50 min)',exs:[
-        {n:'Warm-Up Spin',s:'10 min easy',note:'Low resistance. Breathe through your nose.',tag:null},
-        {n:'Zone 2 Steady Ride',s:'30-35 min',note:'Conversational pace. You should speak full sentences.',tag:null},
-        {n:'Cool Down',s:'5 min',note:'Easy spin with diaphragmatic breathing.',tag:null},
+      {label:'Full Joint Warm-Up',exs:[
+        {n:'Full Joint Warm-Up — Wrists, Fingers, Shoulders',s:'5–8 min',note:'Every joint. Longer than usual since you are doing both climbing and skill work.',tag:null},
       ]},
-      {label:'Post-Ride Stretch (see Stretch tab)',exs:[
-        {n:'Quad and Hip Flexor Stretch',s:'2x60s each',note:'Counteract cycling hip flexor shortening.',tag:null},
-        {n:'Pigeon Pose',s:'2x90s each',note:'IT band and glute release after riding.',tag:null},
-        {n:'Wrist and Shoulder Rehab',s:'5 min',note:'Keep joints healthy before Sunday climbing.',tag:null},
+      {label:'Climbing Session',exs:[
+        {n:'Warm-Up Routes',s:'10–15 min',note:'Easy grades. Footwork focus. Prepare the body before intensity.',tag:null},
+        {n:'Main Climbing',s:'Main session',note:'Volume and technique focus today — not maximal effort since push work follows.',tag:null},
+      ]},
+      {label:'Balance Work — 10 min',exs:[
+        {n:'Handstand Balance Practice',s:'10 min',note:'Wall holds, kick-up entries, freestanding attempts. Dedicated balance training block.',tag:'s'},
+      ]},
+      {label:'Planche Skill — 4 Sets (long rest)',exs:[
+        {n:'Planche Hold (hardest clean variation)',s:'4 x 2–10s',note:'Same rule as front lever: use hardest variation where you hold at least 2s clean. Upgrade when you reach 10s.',tag:'s'},
+        {n:'Planche Raises (elevated)',s:'4 x up to 8',note:'From support hold, press into planche position at highest elevation you can control. Upgrade when 8 reps is easy.',tag:'s'},
+        {n:'Pseudo Planche Push-Ups',s:'3 x 8–12',note:'Fingers pointing back, lean weight over hands, hollow body throughout. Best planche push feeder exercise.',tag:'st'},
+        {n:'Bodyweight Dips',s:'3 x max (stop 2 before failure)',note:'Full depth every rep — shoulders below elbows. Strengthens the lockout phase of planche and muscle-ups.',tag:'h'},
       ]},
      ]},
-    {name:'Sunday',short:'SUN',badge:'c',col:'var(--a2)',note:'Hardest climbing day then handstand training. Pre-fatigue makes balance work sharper.',
+
+    // ── THURSDAY: REST ────────────────────────────────────────────────
+    {name:'Thursday', short:'THU', badge:'r', col:'var(--muted)',
+     note:'Full Rest Day. This is when your body actually adapts and gets stronger. No extra sessions.',
      blocks:[
-      {label:'Climbing Peak Effort (35 min)',exs:[
-        {n:'Hard Bouldering or Projects',s:'Main session',note:'Hardest moves of the week. Give everything.',tag:null},
-        {n:'Campus Board if Available',s:'3x4 moves',note:'Explosive contact strength for dynamic moves.',tag:'st'},
+      {label:'Optional Recovery Only',exs:[
+        {n:'Easy Walk',s:'20–30 min optional',note:'Light movement to stay active. No training stimulus at all.',tag:null},
+        {n:'Stretching (see Stretch tab)',s:'20 min optional',note:'Thursday stretch routine: hips, hamstrings, core activation. See the Stretch tab.',tag:null},
       ]},
-      {label:'Handstand Training (20 min)',exs:[
-        {n:'Wrist Warm-Up',s:'3 min',note:'Non-negotiable before any handstand work.',tag:null},
-        {n:'Wall Handstand Hold',s:'4x max',note:'Chest to wall. Press arms fully straight.',tag:'s'},
-        {n:'Kick-Up Practice',s:'3x5 attempts',note:'Control the entry. Do not just kick and hope.',tag:'s'},
-        {n:'Freestanding Handstand Attempts',s:'5 min',note:'3 to 5 seconds is a win. Progress is weekly.',tag:'s'},
+     ]},
+
+    // ── FRIDAY: BASE DAY ──────────────────────────────────────────────
+    {name:'Friday', short:'FRI', badge:'h', col:'var(--acc)',
+     note:'Base Day — skill maintenance plus weighted strength. Rest 1–3 min between strength sets, longer for skill holds. Full joint warm-up.',
+     blocks:[
+      {label:'Joint Warm-Up',exs:[
+        {n:'Full Joint Warm-Up',s:'5–8 min',note:'Wrists, elbows, shoulders. Do not rush this before weighted work.',tag:null},
+      ]},
+      {label:'Skill Maintenance — 3 Sets Each (rest 2–3 min)',exs:[
+        {n:'Front Lever Hold (best clean variation)',s:'3 x 2–10s',note:'Same progression rule: min 2s, max 10s. If you hit 10s — upgrade next session.',tag:'s'},
+        {n:'Planche Hold (best clean variation)',s:'3 x 2–10s',note:'Maintain and build the skill. Rest fully between sets.',tag:'s'},
+      ]},
+      {label:'Weighted Strength — Add Load When You Hit 8 Reps',exs:[
+        {n:'Weighted Pull-Ups',s:'3–4 x up to 8',note:'Belt or backpack. When you hit 8 clean reps, add weight next session. Progressive overload is the goal.',tag:'st'},
+        {n:'Weighted Dips',s:'3–4 x up to 8',note:'Full depth. Belt or backpack. Add weight when you reach 8 reps.',tag:'st'},
+        {n:'Weighted Push-Ups',s:'3 x up to 8',note:'Plate on back or weight vest. Same rule: add weight when you hit 8.',tag:'st'},
+      ]},
+      {label:'Unilateral Work — 3 Sets',exs:[
+        {n:'Archer Pull-Ups',s:'3 x 6 each side',note:'One arm pulls, other arm assists on the straight rod. Shift weight laterally. Direct one-arm pull-up preparation.',tag:'st'},
+        {n:'Archer Push-Ups',s:'3 x 8 each side',note:'One arm pushes, other extends sideways. Direct one-arm push-up preparation.',tag:'st'},
+        {n:'Chin-Ups',s:'3 x 8–12',note:'Supinated (underhand) grip. Bicep and lower lat focused. Slower than pull-ups.',tag:'h'},
+      ]},
+      {label:'Isolation — Biceps and Triceps',exs:[
+        {n:'Bicep Curls',s:'3 x 10–12',note:'Dumbbell or barbell. Full range of motion. Supports one-arm pull-up and front lever pulling strength.',tag:'h'},
+        {n:'French Press (Tricep Overhead Extension)',s:'3 x 10–12',note:'Also known as skull crushers. Tricep mass and lockout strength for planche and dip top position.',tag:'h'},
+      ]},
+      {label:'Core — 5–10 Minutes',exs:[
+        {n:'Superman Hold',s:'3 x 20–30s',note:'Face down, lift chest and legs off the floor. Arched position. Posterior chain activation.',tag:'st'},
+        {n:'Arch Hold (Banana Position)',s:'3 x 20–30s',note:'Same arch shape as Superman but held from a hang or on the floor in a full back extension. Complements hollow body.',tag:'st'},
+        {n:'Hollow Body Hold',s:'3 x 20–30s',note:'Press lower back into the floor, arms overhead, legs raised. Foundation of every advanced skill.',tag:'st'},
+        {n:'Dragon Flag Negatives (optional)',s:'3 x 5 slow',note:'If energy remains. 5-second controlled lowering. Excellent posterior chain and core finisher.',tag:'s'},
+      ]},
+     ]},
+
+    // ── SATURDAY: BIKE ────────────────────────────────────────────────
+    {name:'Saturday', short:'SAT', badge:'b', col:'var(--a3)',
+     note:'Bike Day. Zone 2 cardio — active recovery and aerobic base. Check the Stretch tab for the Saturday post-ride routine.',
+     blocks:[
+      {label:'Bike Session (45–55 min)',exs:[
+        {n:'Warm-Up Spin',s:'10 min easy',note:'Low resistance. Breathe through your nose only.',tag:null},
+        {n:'Zone 2 Steady Ride',s:'30–35 min',note:'Conversational pace — you should be able to speak full sentences. Heart rate around 60–70% max.',tag:null},
+        {n:'Cool Down',s:'5–10 min',note:'Easy spin. Diaphragmatic breathing to bring heart rate down.',tag:null},
+      ]},
+      {label:'Post-Ride (Saturday Stretch Routine)',exs:[
+        {n:'Full Body Stretch — see Stretch tab',s:'20 min',note:'Saturday stretch: quad, hip flexor, pigeon, deep squat, wall shoulder stretch. Full routine in the Stretch tab.',tag:null},
+      ]},
+     ]},
+
+    // ── SUNDAY: CLIMBING ──────────────────────────────────────────────
+    {name:'Sunday', short:'SUN', badge:'c', col:'var(--a2)',
+     note:'Climbing Day. Full session focused on hard projects. Joint warm-up before getting on the wall.',
+     blocks:[
+      {label:'Joint Warm-Up',exs:[
+        {n:'Wrist and Finger Warm-Up',s:'5 min',note:'Circles, tendon glides, light hang. Prepare the fingers and tendons before any climbing.',tag:null},
+      ]},
+      {label:'Climbing Session',exs:[
+        {n:'Warm-Up Routes (2–3 grades below max)',s:'10–15 min',note:'Footwork and technique focus. Build up slowly.',tag:null},
+        {n:'Hard Projects',s:'Main session',note:'Hardest moves of the week. Maximum effort and focus.',tag:null},
+        {n:'Volume Laps',s:'Last 10–15 min',note:'Easier climbing to build endurance. Keep moving.',tag:null},
+      ]},
+      {label:'Post-Climb Antagonist Care',exs:[
+        {n:'Wrist Flexor and Extensor Stretch',s:'2 x 60s each',note:'Essential after every climbing session. Palms flat, fingers pointing back.',tag:null},
+        {n:'Finger Extension with Band',s:'2 x 20 reps',note:'Antagonist work. Prevents tendinopathy in the long run.',tag:null},
       ]},
      ]},
   ];
@@ -924,10 +1083,10 @@ var MM = [
   {id:'calves',label:'Calves',f:['ff-ca-l','ff-ca-r'],b:['fb-ca-l','fb-ca-r']},
 ];
 
-var PBR = [{ex:'Pull-Ups',k:'pu',d:'15+'},{ex:'Push-Ups',k:'push',d:'30+'},{ex:'Chair Dips',k:'dips',d:'-'},{ex:'Muscle-Ups',k:'mu',d:'-'},{ex:'Pistol Squats each',k:'ps',d:'-'},{ex:'Dragon Squats each',k:'ds',d:'-'}];
-var PBH = [{ex:'FL One-Leg',k:'fl',d:'-'},{ex:'L-Sit',k:'ls',d:'-'},{ex:'Planche Lean',k:'plan',d:'-'},{ex:'Tuck Planche',k:'tp',d:'-'},{ex:'Hollow Body',k:'hb',d:'-'},{ex:'Wall Handstand',k:'hs',d:'-'}];
-var PBS = [{ex:'Best Pull-Up Set',k:'bpu',d:'-'},{ex:'Best Session Length',k:'sess',d:'-'},{ex:'Dragon Flag Reps',k:'bdf',d:'-'}];
-var VOL = [{day:'Mon',v:85,c:'var(--green)'},{day:'Tue',v:80,c:'var(--a2)'},{day:'Wed',v:75,c:'var(--a2)'},{day:'Thu',v:10,c:'var(--muted)'},{day:'Fri',v:90,c:'var(--acc)'},{day:'Sat',v:42,c:'var(--a3)'},{day:'Sun',v:85,c:'var(--a2)'}];
+var PBR = [{ex:'Pull-Ups (bodyweight)',k:'pu',d:'15+'},{ex:'Weighted Pull-Ups (max weight)',k:'wpu',d:'-'},{ex:'Chin-Ups',k:'cu',d:'-'},{ex:'Weighted Dips (max weight)',k:'wdips',d:'-'},{ex:'Push-Ups (bodyweight)',k:'push',d:'30+'},{ex:'Weighted Push-Ups (max weight)',k:'wpush',d:'-'}];
+var PBH = [{ex:'Front Lever (best hold)',k:'fl',d:'-'},{ex:'Planche (best hold)',k:'plan',d:'-'},{ex:'Hollow Body',k:'hb',d:'-'},{ex:'Superman Hold',k:'sup',d:'-'},{ex:'Arch Hold (Banana)',k:'arch',d:'-'},{ex:'Wall Handstand',k:'hs',d:'-'}];
+var PBS = [{ex:'Bicep Curl (max weight)',k:'curl',d:'-'},{ex:'French Press (max weight)',k:'fp',d:'-'},{ex:'Best Archer Pull-Up (each)',k:'arp',d:'-'},{ex:'Best Session Length',k:'sess',d:'-'}];
+var VOL = [{day:'Mon',v:80,c:'var(--green)'},{day:'Tue',v:75,c:'var(--a2)'},{day:'Wed',v:90,c:'var(--a2)'},{day:'Thu',v:5,c:'var(--muted)'},{day:'Fri',v:95,c:'var(--acc)'},{day:'Sat',v:40,c:'var(--a3)'},{day:'Sun',v:75,c:'var(--a2)'}];
 
 // ════ STATE ════
 var selDay = DOW;
@@ -938,7 +1097,7 @@ var achs = JSON.parse(localStorage.getItem('cp4_ac') || '{}');
 var xp = parseInt(localStorage.getItem('cp4_xp') || '0');
 var savedMeals = JSON.parse(localStorage.getItem('cp4_sm') || '[]');
 var protCur = 0, waterCur = 0;
-var timerInt = null, timerRun = false, timerVal = 60, timerMax = 60, restPre = 60;
+var timerInt = null, timerRun = false, timerVal = 60, timerMax = 60, restPre = 180;
 var swInt = null, swRun = false, swVal = 0;
 var setsDone = 0, setsTarget = 4;
 var wmExs = [], wmIdx = 0, wmTimerInt = null;
@@ -984,6 +1143,15 @@ function renderHome() {
   document.getElementById('qs4').textContent = xp;
   document.getElementById('hStr').textContent = str;
   updateXPDisplay();
+  // Quick daily trackers on home
+  var protGoal = parseInt(localStorage.getItem('cp4_wt') ? Math.round(parseInt(localStorage.getItem('cp4_wt'))*2) : 150);
+  var protPct = Math.min(100, Math.round(protCur / protGoal * 100));
+  var waterPct = Math.min(100, Math.round(waterCur / 16 * 100));
+  var protCol = protPct >= 100 ? 'var(--acc)' : protPct >= 70 ? 'var(--green)' : 'var(--a2)';
+  var waterCol = waterPct >= 75 ? 'var(--green)' : waterPct >= 50 ? 'var(--acc)' : 'var(--a2)';
+  document.getElementById('homeTrackers').innerHTML =
+    '<div class="mini-track"><div class="mt-label" style="color:var(--green)">💪 Protein</div><div class="mt-bar"><div class="mt-fill" style="width:'+protPct+'%;background:'+protCol+'"></div></div><div class="mt-val">'+protCur+'g</div></div>' +
+    '<div class="mini-track"><div class="mt-label" style="color:var(--a2)">💧 Water</div><div class="mt-bar"><div class="mt-fill" style="width:'+waterPct+'%;background:'+waterCol+'"></div></div><div class="mt-val">'+(waterCur*250)+'ml</div></div>';
   var cv = parseInt(localStorage.getItem('cp4_ch1') || '0');
   document.getElementById('homeChal').innerHTML = '<div class="ch-card"><div class="ch-title">THIS WEEK: 100 PULL-UPS</div><div style="font-size:13px;color:var(--muted);">Accumulate 100 pull-up reps across all sessions this week.</div><div class="ch-bar"><div class="ch-fill" id="chalFill" style="width:'+Math.min(100,cv)+'%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div style="font-family:\'DM Mono\',monospace;font-size:13px;color:var(--pink);" id="chalVal">'+cv+' / 100 reps</div><div style="display:flex;gap:5px;"><button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="addChal(10)">+10</button><button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="addChal(25)">+25</button><button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="resetChal()">Reset</button></div></div></div>';
   document.getElementById('homeAchs').innerHTML = TIERED_ACHS.map(function(a) { return renderAchCard(a); }).join('');
@@ -1125,47 +1293,57 @@ function renderWMEx() {
   document.getElementById('wmCtr').textContent = (wmIdx + 1) + '/' + wmExs.length;
   var vt = getVisualType(e.n);
   var svg = SVGS[vt] || SVGS.hold;
+  // Smart rest time: skill holds = 5 min, strength/weighted = 3 min, other = 3 min
+  var isSkill = e.tag === 's';
+  var smartRest = isSkill ? 300 : 180;
+  var smartRestLabel = isSkill ? '5 min (skill)' : '3 min (strength)';
   var sm = e.s.match(/^(\d+)x/i);
   var nSets = sm ? parseInt(sm[1]) : 3;
   var d = buildDay(selDay);
   var dots = '';
   for (var i = 0; i < nSets; i++) {
-    dots += '<div class="sdot" id="sd' + i + '" onclick="markSet(' + i + ',' + nSets + ')">'+String(i+1)+'</div>';
+    dots += '<div class="sdot" id="sd' + i + '" onclick="markSet(' + i + ',' + nSets + ',' + smartRest + ')">'+String(i+1)+'</div>';
   }
   var html = '<div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">' + item.block + '</div>';
   html += '<div class="wm-ex-n" style="color:' + d.col + '">' + e.n + '</div>';
   html += '<div class="wm-ex-s">' + e.s + '</div>';
   html += '<div class="wm-svg">' + svg + '</div>';
   html += '<div class="wm-ex-note">' + (e.note || '') + '</div>';
-  html += '<div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Tap a dot when the set is done — rest starts automatically</div>';
+  html += '<div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Tap dot when set done — rest timer starts automatically &bull; <strong style="color:var(--acc)">'+smartRestLabel+'</strong></div>';
   html += '<div class="wm-dots">' + dots + '</div>';
-  html += '<div class="wm-rest" id="wmRest" style="display:none;"><div class="wm-rest-lbl">REST</div><div class="wm-rest-t" id="wmRestT">01:00</div><div class="wm-rest-bar"><div class="wm-rest-fill" id="wmRestF" style="width:100%"></div></div><button class="btn btng" style="margin-top:10px;font-size:12px;" onclick="wmSkipRest()">Skip</button></div>';
-  html += '<div style="font-size:12px;color:var(--muted);text-align:center;" id="wmHint">Complete all sets then tap Next</div>';
+  html += '<div class="wm-rest" id="wmRest" style="display:none;"><div class="wm-rest-lbl">REST</div><div class="wm-rest-t" id="wmRestT">--:--</div><div class="wm-rest-bar"><div class="wm-rest-fill" id="wmRestF" style="width:100%"></div></div><button class="btn btng" style="margin-top:10px;font-size:12px;" onclick="wmSkipRest()">Skip Rest</button></div>';
+  html += '<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;" id="wmHint">Complete all sets then tap Next</div>';
   document.getElementById('wmBody').innerHTML = html;
 }
 
 var wmSetsDone = [];
-function markSet(i, total) {
+function markSet(i, total, restSeconds) {
   if (!wmSetsDone) wmSetsDone = [];
   var idx = wmSetsDone.indexOf(i);
   if (idx === -1) { wmSetsDone.push(i); } else { wmSetsDone.splice(idx, 1); }
   var el = document.getElementById('sd' + i);
   if (el) el.classList.toggle('done', wmSetsDone.indexOf(i) !== -1);
-  if (wmSetsDone.indexOf(i) !== -1) startWMRest();
+  if (wmSetsDone.indexOf(i) !== -1) startWMRest(restSeconds || restPre);
   if (wmSetsDone.length >= total) {
     var hint = document.getElementById('wmHint');
     if (hint) { hint.textContent = 'All sets done! Tap Next'; hint.style.color = 'var(--acc)'; }
   }
 }
 
-function startWMRest() {
+function startWMRest(secs) {
   var restEl = document.getElementById('wmRest');
   if (!restEl) return;
   restEl.style.display = 'block';
   if (wmTimerInt) clearInterval(wmTimerInt);
-  var t = restPre, max = restPre;
+  var t = secs || restPre, max = t;
   wmTimerInt = setInterval(function() {
-    if (t <= 0) { clearInterval(wmTimerInt); var rt = document.getElementById('wmRestT'); if (rt) { rt.textContent = 'GO!'; rt.style.color = 'var(--acc)'; } showToast('Rest done — next set!'); return; }
+    if (t <= 0) {
+      clearInterval(wmTimerInt);
+      var rt = document.getElementById('wmRestT');
+      if (rt) { rt.textContent = 'GO!'; rt.style.color = 'var(--acc)'; }
+      showToast('Rest done — next set!');
+      return;
+    }
     var m = Math.floor(t/60), s = t%60;
     var rt = document.getElementById('wmRestT');
     if (rt) rt.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
@@ -1176,8 +1354,45 @@ function startWMRest() {
 }
 
 function wmSkipRest() { if (wmTimerInt) clearInterval(wmTimerInt); var r = document.getElementById('wmRest'); if (r) r.style.display = 'none'; }
-function wmNext() { wmSetsDone = []; if (wmIdx < wmExs.length - 1) { wmIdx++; renderWMEx(); } else { closeWM(); addLog(true); showToast('Workout done! +30 XP'); addXP(30); } }
+
+var compRating = 0;
+function wmNext() {
+  wmSetsDone = [];
+  if (wmIdx < wmExs.length - 1) {
+    wmIdx++;
+    renderWMEx();
+  } else {
+    closeWM();
+    compRating = 0;
+    document.querySelectorAll('.star').forEach(function(s) { s.classList.remove('lit'); });
+    document.getElementById('compNotes').value = '';
+    document.getElementById('compModal').classList.add('open');
+  }
+}
 function wmPrev() { wmSetsDone = []; if (wmIdx > 0) { wmIdx--; renderWMEx(); } }
+
+function rateStar(v) {
+  compRating = v;
+  document.querySelectorAll('.star').forEach(function(s, i) {
+    s.classList.toggle('lit', i < v);
+  });
+}
+
+function saveCompletion() {
+  var notes = document.getElementById('compNotes').value.trim();
+  var stars = compRating > 0 ? compRating + '/5 stars' : '';
+  var parts = ['Completed ' + buildDay(selDay).name + ' workout'];
+  if (stars) parts.push(stars);
+  if (notes) parts.push(notes);
+  var text = parts.join(' — ');
+  logs.unshift({type:'Strength', text:text, date:today(), ts:Date.now(), isW:true});
+  localStorage.setItem('cp4_lo', JSON.stringify(logs));
+  addXP(30);
+  document.getElementById('compModal').classList.remove('open');
+  renderLog(); buildCal(); checkAchievements();
+  showToast('Session saved! +30 XP');
+  goPage('log', document.querySelector('nav button:nth-child(8)'));
+}
 
 // ════ TIMER ════
 function setRest(s) {
@@ -1308,7 +1523,12 @@ function renderSkills() {
 function toggleStep(sid, i) {
   sp[sid + '_' + i] = !sp[sid + '_' + i];
   localStorage.setItem('cp4_sk', JSON.stringify(sp));
-  if (sp[sid + '_' + i]) { var s = SKILLS.find(function(x) { return x.id === sid; }); if (s) addXP(s.xp || 10); showToast('+' + (SKILLS.find(function(x){return x.id===sid;})?.xp||10) + ' XP'); }
+  if (sp[sid + '_' + i]) {
+    var s = SKILLS.find(function(x) { return x.id === sid; });
+    var earnedXP = s ? (s.xp || 10) : 10;
+    addXP(earnedXP);
+    showToast('+' + earnedXP + ' XP');
+  }
   renderSkills();
   document.getElementById('qs3').textContent = Object.values(sp).filter(Boolean).length;
 }
@@ -1335,6 +1555,8 @@ function renderPBs() {
   renderPBT('pbReps', PBR); renderPBT('pbHolds', PBH); renderPBT('pbSets', PBS);
   var mx = Math.max.apply(null, VOL.map(function(v) { return v.v; }));
   document.getElementById('volBars').innerHTML = VOL.map(function(v) { return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted);min-width:26px;">' + v.day + '</div><div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:' + (v.v/mx*100) + '%;background:' + v.c + ';border-radius:3px;"></div></div><div style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted);min-width:28px;">' + v.v + '%</div></div>'; }).join('');
+  renderWeightLog();
+  renderBWLog();
 }
 function renderPBT(elId, items) {
   document.getElementById(elId).innerHTML = items.map(function(p) { return '<div class="pb-row"><div class="pb-ex">' + p.ex + '</div><div class="pb-val" onclick="editPB(\'' + p.k + '\',\'' + p.ex + '\')">' + (pbs[p.k] || p.d) + '</div></div>'; }).join('');
@@ -1373,7 +1595,15 @@ function renderLog() {
   var empty = document.getElementById('emptyLog');
   if (!logs.length) { el.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
-  el.innerHTML = logs.slice(0, 40).map(function(l, i) { return '<div class="log-entry"><div style="flex:1;font-size:13px;">' + l.type + ' — ' + l.text + '</div><div style="display:flex;align-items:center;gap:5px;flex-shrink:0;"><span style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted)">' + l.date + '</span><button class="log-del" onclick="deleteLog(' + i + ')">x</button></div></div>'; }).join('');
+  el.innerHTML = logs.slice(0, 40).map(function(l, i) {
+    var bc = logBadgeClass(l.type);
+    var badge = '<span class="log-badge ' + bc + '">' + l.type + '</span>';
+    return '<div class="log-entry"><div style="flex:1;font-size:13px;min-width:0;">' + badge + l.text + '</div>' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">' +
+      '<span style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted)">' + l.date + '</span>' +
+      '<button class="log-del" onclick="deleteLog(' + i + ')">x</button>' +
+      '</div></div>';
+  }).join('');
 }
 function buildCal() {
   var wk = new Set(logs.filter(function(l) { return l.isW; }).map(function(l) { return l.date; }));
@@ -1404,6 +1634,110 @@ function triggerInstall() {
   if (installPrompt) { installPrompt.prompt(); installPrompt.userChoice.then(function(r) { if (r.outcome === 'accepted') showToast('CALIPRO installed!'); installPrompt = null; }); }
   else if (window.matchMedia('(display-mode: standalone)').matches) { showToast('Already installed!'); }
   else { showToast('Open in Chrome on Android for install prompt'); }
+}
+
+// ════ WEIGHT LOG ════
+var weightLog = JSON.parse(localStorage.getItem('cp4_wl') || '[]');
+var bwLog = JSON.parse(localStorage.getItem('cp4_bw') || '[]');
+
+function logWeight() {
+  var ex = document.getElementById('wlExSelect').value;
+  var kg = parseFloat(document.getElementById('wlWeight').value);
+  var reps = parseInt(document.getElementById('wlReps').value);
+  if (!ex || !kg) { showToast('Enter exercise, weight and reps'); return; }
+  weightLog.unshift({ex:ex, kg:kg, reps:reps||0, date:today(), ts:Date.now()});
+  localStorage.setItem('cp4_wl', JSON.stringify(weightLog));
+  document.getElementById('wlWeight').value = '';
+  document.getElementById('wlReps').value = '';
+  renderWeightLog();
+  addXP(5);
+  showToast(ex + ' ' + kg + 'kg logged! +5XP');
+}
+
+function renderWeightLog() {
+  var el = document.getElementById('weightLogList');
+  if (!el) return;
+  // Get latest entry per exercise and compare to previous
+  var exNames = ['Weighted Pull-Ups','Weighted Dips','Weighted Push-Ups','Bicep Curls','French Press'];
+  var html = '';
+  exNames.forEach(function(ex) {
+    var entries = weightLog.filter(function(e) { return e.ex === ex; });
+    var latest = entries[0];
+    var prev = entries[1];
+    var trend = '';
+    var valStr = '-';
+    if (latest) {
+      valStr = latest.kg + 'kg x' + (latest.reps || '?');
+      if (prev) {
+        if (latest.kg > prev.kg) trend = '<span style="color:var(--green)">+' + (latest.kg - prev.kg).toFixed(1) + 'kg</span>';
+        else if (latest.kg < prev.kg) trend = '<span style="color:var(--a3)">-' + (prev.kg - latest.kg).toFixed(1) + 'kg</span>';
+        else trend = '<span style="color:var(--muted)">same</span>';
+      }
+      valStr += trend ? ' ' + trend : '';
+    }
+    html += '<div class="wl-row"><div class="wl-name">' + ex + '</div>';
+    if (latest) html += '<div style="font-size:11px;color:var(--muted);">' + latest.date + '</div>';
+    html += '<div class="wl-val">' + (latest ? latest.kg + 'kg' : '—') + '</div>';
+    html += '<input class="wl-inp" type="number" placeholder="kg" id="wli_' + ex.replace(/ /g,'_') + '" step="0.5">';
+    html += '<button class="btn btng" style="font-size:11px;padding:5px 10px;" onclick="quickLogWeight(\'' + ex + '\')">+</button>';
+    html += '</div>';
+  });
+  if (!weightLog.length) {
+    html += '<div style="font-size:12px;color:var(--muted);padding:8px 0;">No weights logged yet. Log your first session above.</div>';
+  }
+  el.innerHTML = html;
+}
+
+function quickLogWeight(ex) {
+  var id = 'wli_' + ex.replace(/ /g,'_');
+  var el = document.getElementById(id);
+  if (!el || !el.value) { showToast('Enter a weight in the field'); return; }
+  var kg = parseFloat(el.value);
+  if (!kg) return;
+  weightLog.unshift({ex:ex, kg:kg, reps:0, date:today(), ts:Date.now()});
+  localStorage.setItem('cp4_wl', JSON.stringify(weightLog));
+  el.value = '';
+  renderWeightLog();
+  addXP(5);
+  showToast(ex + ' ' + kg + 'kg! +5XP');
+}
+
+function logBW() {
+  var kg = parseFloat(document.getElementById('bwInput').value);
+  if (!kg) { showToast('Enter your body weight'); return; }
+  bwLog.unshift({kg:kg, date:today(), ts:Date.now()});
+  localStorage.setItem('cp4_bw', JSON.stringify(bwLog));
+  document.getElementById('bwInput').value = '';
+  renderBWLog();
+  showToast('Body weight ' + kg + 'kg logged');
+}
+
+function renderBWLog() {
+  var el = document.getElementById('bwList');
+  if (!el) return;
+  if (!bwLog.length) { el.innerHTML = '<div style="font-size:12px;color:var(--muted);">No entries yet.</div>'; return; }
+  el.innerHTML = bwLog.slice(0,8).map(function(e, i) {
+    var prev = bwLog[i+1];
+    var diff = '';
+    if (prev) {
+      var d = (e.kg - prev.kg).toFixed(1);
+      diff = d > 0 ? '<span style="color:var(--a3)">+'+d+'</span>' : d < 0 ? '<span style="color:var(--green)">'+d+'</span>' : '<span style="color:var(--muted)">0</span>';
+    }
+    return '<div class="bw-row"><div class="bw-date">'+e.date+'</div><div class="bw-val">'+e.kg+'kg</div><div class="bw-diff">'+diff+'</div></div>';
+  }).join('');
+}
+
+// ════ LOG (improved) ════
+function logBadgeClass(type) {
+  if (!type) return 'lb-n';
+  var t = type.toLowerCase();
+  if (t.indexOf('strength') !== -1) return 'lb-s';
+  if (t.indexOf('climbing') !== -1) return 'lb-c';
+  if (t.indexOf('cycl') !== -1 || t.indexOf('bike') !== -1) return 'lb-cy';
+  if (t.indexOf('skill') !== -1) return 'lb-sk';
+  if (t.indexOf('pr') !== -1) return 'lb-pr';
+  if (t.indexOf('stretch') !== -1) return 'lb-kl';
+  return 'lb-n';
 }
 
 // ════ TOAST ════
